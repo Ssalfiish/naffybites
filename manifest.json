@@ -1,0 +1,19 @@
+
+{
+  "name": "My Recipe Book ♡ – Little Kitchen",
+  "short_name": "My Recipe Book",
+  "description": "A little space for recipes, memories & inspiration",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#FFF6F9",
+  "theme_color": "#E8A0B4",
+  "icons": [
+    {
+      "src": "icons/icon-original.png",
+      "sizes": "1080x1080",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

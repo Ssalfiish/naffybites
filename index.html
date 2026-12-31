@@ -1,0 +1,3943 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#E494A6" />
+  <title>My Recipe Book ♡ — Little Kitchen</title>
+  <meta name="description" content="A little space for recipes, memories & inspiration." />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="icons/icon.svg" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+/* =========================================================
+   MY RECIPE BOOK ♡ — Sasa's Little Kitchen
+   Cute Pastel Pink Planner Design System
+   ========================================================= */
+:root {
+  --bg-cream: #FFF8F4;
+  --bg-card: #FFFFFF;
+  --pink-main: #E0829A;
+  --pink-deep: #C55E7A;
+  --pink-pastel: #FFD6E0;
+  --pink-blush: #FFF0F4;
+  --rose-soft: #F4B6C5;
+  --lavender: #E8DDF7;
+  --lavender-deep: #8A6FB8;
+  --peach: #FFE3D3;
+  --peach-deep: #C97A57;
+  --butter: #FFF6CC;
+  --butter-deep: #A68436;
+  --mint: #DDF3E6;
+  --mint-deep: #3F8059;
+  --text-main: #4A2B36;
+  --text-muted: #7C5C68;
+  --border-pink: #F2CCD6;
+  --border-strong: #E4B2C0;
+  --shadow-soft: 0 8px 24px rgba(173, 94, 118, 0.11);
+  --shadow-float: 0 12px 32px rgba(74, 43, 54, 0.18);
+  --radius-lg: 24px;
+  --radius-md: 18px;
+  --radius-sm: 12px;
+  --font-head: 'Fredoka', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito', system-ui, -apple-system, sans-serif;
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: var(--font-body);
+  background: linear-gradient(160deg, #FFF5F8 0%, var(--bg-cream) 55%, #FFF2EB 100%);
+  color: var(--text-main);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  padding-bottom: calc(84px + var(--safe-bottom));
+}
+
+/* Decorative Background Doodles */
+.bg-doodles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.doodle { position: absolute; width: 72px; height: 72px; }
+.doodle-1 { top: 84px; left: 2%; }
+.doodle-2 { top: 260px; right: 2%; }
+.doodle-3 { bottom: 90px; left: 4%; }
+
+/* Icons */
+.ico, .ico-sm, .ico-lg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  flex-shrink: 0;
+}
+.ico { width: 19px; height: 19px; }
+.ico-sm { width: 15px; height: 15px; }
+.ico-lg { width: 28px; height: 28px; }
+
+/* Utilities */
+.hidden { display: none !important; }
+.muted { color: var(--text-muted); }
+.small { font-size: 0.84rem; }
+.tiny { font-size: 0.75rem; }
+code { background: var(--pink-blush); padding: 2px 6px; border-radius: 6px; color: var(--pink-deep); font-size: 0.85em; }
+
+/* Topbar Navigation */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(255, 252, 253, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1.5px solid var(--border-pink);
+}
+.topbar-inner {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 10px 18px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  color: inherit;
+  text-align: left;
+  font-family: inherit;
+}
+.brand-text strong { font-family: var(--font-head); font-size: 1.05rem; display: block; line-height: 1.1; color: var(--pink-deep); }
+.brand-text small { font-size: 0.72rem; color: var(--text-muted); font-weight: 600; }
+
+.desktop-nav { display: none; align-items: center; gap: 4px; }
+.nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  background: transparent;
+  color: var(--text-muted);
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.nav-link:hover { background: var(--pink-blush); color: var(--text-main); }
+.nav-link.active {
+  background: var(--pink-pastel);
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+.badge-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: #E05274;
+  position: absolute; top: 6px; right: 7px;
+}
+
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+.icon-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-pink);
+  background: var(--bg-card);
+  color: var(--text-main);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: transform 0.15s, background 0.18s;
+}
+.icon-btn:hover { background: var(--pink-blush); }
+.icon-btn:active { transform: scale(0.93); }
+.icon-btn.fav-active { background: #FFE0E9; border-color: var(--pink-main); color: #D9466E; }
+.icon-btn.fav-active svg { fill: #E66487; }
+
+.avatar-btn {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  border: 2px solid var(--bg-card);
+  box-shadow: 0 0 0 2px var(--border-strong);
+  background: var(--pink-pastel);
+  color: var(--pink-deep);
+  font-family: var(--font-head);
+  font-weight: 700;
+  overflow: hidden;
+  cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center;
+}
+.avatar-btn img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Main Container */
+.main-wrap {
+  position: relative;
+  z-index: 1;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 20px 16px 32px;
+}
+.view { display: none; animation: fadeIn 0.25s ease; }
+.view.active { display: block; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  border: 1.5px solid transparent;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.14s, background 0.18s, box-shadow 0.18s;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.btn:active { transform: scale(0.96); }
+.btn-sm { padding: 7px 14px; font-size: 0.82rem; }
+.btn-primary {
+  background: linear-gradient(135deg, var(--pink-main), var(--pink-deep));
+  color: #FFFFFF;
+  box-shadow: 0 6px 16px rgba(197, 94, 122, 0.28);
+}
+.btn-primary:hover { filter: brightness(1.04); }
+.btn-soft {
+  background: var(--bg-card);
+  border-color: var(--border-strong);
+  color: var(--text-main);
+}
+.btn-soft:hover { background: var(--pink-blush); }
+.btn-danger {
+  background: #FFE8ED;
+  border-color: #F2B0BF;
+  color: #B43252;
+}
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.text-link {
+  background: none; border: none; color: var(--pink-deep);
+  font-family: inherit; font-weight: 800; font-size: 0.85rem;
+  cursor: pointer; padding: 4px 2px;
+}
+.text-link:hover { text-decoration: underline; }
+
+/* Home Hero */
+.hero-card {
+  background: linear-gradient(135deg, #FFFFFF 0%, #FFF2F6 55%, #FFECE4 100%);
+  border: 2.5px solid #FFFFFF;
+  outline: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+  align-items: center;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 22px;
+}
+.hero-pill {
+  display: inline-block;
+  background: var(--pink-pastel);
+  color: var(--text-main);
+  padding: 4px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 8px;
+}
+.hero-copy h1 {
+  font-family: var(--font-head);
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  color: var(--text-main);
+  line-height: 1.15;
+  margin-bottom: 8px;
+}
+.hero-sub { font-size: 1rem; font-weight: 600; color: var(--text-main); margin-bottom: 4px; }
+.hero-tagline { font-size: 0.88rem; color: var(--text-muted); font-style: italic; margin-bottom: 16px; }
+.hero-btns { display: flex; gap: 10px; flex-wrap: wrap; }
+.hero-art { display: flex; justify-content: center; }
+.chef-svg { width: 100%; max-width: 260px; height: auto; }
+
+/* 4 Feature Cards */
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-bottom: 28px;
+}
+.feature-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 6px;
+  padding: 18px;
+  border-radius: var(--radius-md);
+  border: 2.5px solid #FFFFFF;
+  outline: 1.5px solid var(--border-pink);
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--text-main);
+  box-shadow: var(--shadow-soft);
+  transition: transform 0.16s ease, box-shadow 0.18s ease;
+}
+.feature-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(173, 94, 118, 0.16); }
+.feat-pink { background: linear-gradient(145deg, #FFE4EC, #FFF6F9); }
+.feat-lav { background: linear-gradient(145deg, #EFE7FA, #FBF8FF); }
+.feat-peach { background: linear-gradient(145deg, #FFE8DA, #FFF8F4); }
+.feat-butter { background: linear-gradient(145deg, #FFF7D6, #FFFDF2); }
+.feat-icon {
+  width: 46px; height: 46px; border-radius: 14px;
+  background: rgba(255,255,255,0.85);
+  display: inline-flex; align-items: center; justify-content: center;
+  color: var(--pink-deep);
+  margin-bottom: 4px;
+}
+.feat-lav .feat-icon { color: var(--lavender-deep); }
+.feat-peach .feat-icon { color: var(--peach-deep); }
+.feat-butter .feat-icon { color: var(--butter-deep); }
+.feature-card strong { font-family: var(--font-head); font-size: 1rem; line-height: 1.25; }
+.feature-card span { font-size: 0.82rem; color: var(--text-muted); line-height: 1.4; }
+.feature-card small { font-size: 0.74rem; font-weight: 800; color: var(--pink-deep); margin-top: auto; padding-top: 6px; }
+
+/* Sections & Page Heads */
+.section-block { margin-bottom: 28px; }
+.section-head, .page-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.section-head h2, .page-head h1 { font-family: var(--font-head); font-size: 1.4rem; color: var(--text-main); }
+.head-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* Toolbars, Inputs & Chips */
+.toolbar-card {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 14px;
+}
+.search-box {
+  flex: 1 1 200px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border-pink);
+  border-radius: 999px;
+  padding: 7px 14px;
+  color: var(--text-muted);
+}
+.search-box input { border: none; background: transparent; width: 100%; font: inherit; color: var(--text-main); outline: none; }
+select, input[type="text"], input[type="search"], input[type="url"], input[type="number"], input[type="email"], textarea {
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--text-main);
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+  outline: none;
+  width: 100%;
+  transition: border-color 0.16s;
+}
+select:focus, input:focus, textarea:focus { border-color: var(--pink-main); }
+.toolbar-card select { width: auto; border-radius: 999px; padding: 8px 14px; font-weight: 600; }
+
+.fav-toggle-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 7px 13px; border-radius: 999px;
+  background: var(--pink-blush); border: 1.5px solid var(--border-pink);
+  font-size: 0.84rem; font-weight: 700; cursor: pointer; user-select: none;
+}
+.fav-toggle-chip input { width: auto; accent-color: var(--pink-deep); }
+
+.chip-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+  margin-bottom: 14px;
+  scrollbar-width: none;
+}
+.chip-strip::-webkit-scrollbar { display: none; }
+.cat-chip, .mini-chip {
+  flex: 0 0 auto;
+  padding: 7px 15px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-pink);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.83rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.cat-chip:hover, .mini-chip:hover { background: var(--pink-blush); }
+.cat-chip.active {
+  background: var(--pink-main);
+  border-color: var(--pink-deep);
+  color: #FFFFFF;
+}
+.mini-chip { padding: 5px 11px; font-size: 0.78rem; }
+.ing-chip-active {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 12px; border-radius: 999px;
+  background: var(--lavender); border: 1.5px solid #CBB6EA;
+  color: var(--text-main); font-size: 0.82rem; font-weight: 700;
+}
+.ing-chip-active button {
+  border: none; background: rgba(255,255,255,0.7); color: var(--text-main);
+  border-radius: 50%; width: 18px; height: 18px; cursor: pointer; font-weight: 800; line-height: 1;
+}
+
+/* Recipe Cards & Grid */
+.recipe-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.recipe-card {
+  background: var(--bg-card);
+  border: 2px solid #FFFFFF;
+  outline: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.18s ease;
+}
+.recipe-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(173,94,118,.15); }
+.card-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--pink-blush);
+  overflow: hidden;
+}
+.card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-fav-btn {
+  position: absolute;
+  top: 8px; right: 8px;
+  width: 34px; height: 34px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255,255,255,0.9);
+  background: rgba(255,255,255,0.88);
+  color: var(--pink-deep);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+}
+.card-fav-btn.active svg { fill: #E66487; stroke: #D9466E; }
+.card-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.pill-cat {
+  display: inline-block;
+  align-self: flex-start;
+  background: var(--pink-blush);
+  color: var(--pink-deep);
+  border: 1px solid var(--border-pink);
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.72rem;
+  font-weight: 800;
+}
+.card-title { font-family: var(--font-head); font-size: 0.98rem; line-height: 1.25; color: var(--text-main); }
+.card-meta { font-size: 0.78rem; color: var(--text-muted); font-weight: 600; margin-top: auto; }
+
+/* Healthy Bites Gallery */
+.bites-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.bite-card {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2.5px solid #FFFFFF;
+  outline: 1.5px solid var(--border-pink);
+  background: var(--bg-card);
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  transition: transform 0.16s ease;
+}
+.bite-card:hover { transform: translateY(-3px); }
+.bite-card .card-media { aspect-ratio: 1 / 1; }
+.bite-card .card-body { padding: 10px 12px; }
+
+/* Meal Planner */
+.week-switcher { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.week-label { font-weight: 800; font-size: 0.88rem; color: var(--pink-deep); padding: 0 6px; }
+.week-preview-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+}
+.preview-day-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  box-shadow: var(--shadow-soft);
+}
+.preview-day-card strong { font-family: var(--font-head); font-size: 0.88rem; color: var(--pink-deep); display: block; margin-bottom: 4px; }
+.preview-day-card p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.35; }
+
+.planner-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 14px;
+}
+.day-card {
+  background: var(--bg-card);
+  border: 2px solid #FFFFFF;
+  outline: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  box-shadow: var(--shadow-soft);
+}
+.day-card-head {
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1.5px dashed var(--border-pink);
+  padding-bottom: 8px; margin-bottom: 10px;
+}
+.day-card-head strong { font-family: var(--font-head); font-size: 1.02rem; color: var(--pink-deep); }
+.day-card-head span { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+.meal-slots { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.meal-slot {
+  background: var(--bg-cream);
+  border: 1.5px dashed var(--border-strong);
+  border-radius: var(--radius-sm);
+  padding: 10px;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  min-height: 76px;
+  display: flex; flex-direction: column; gap: 4px;
+  transition: background 0.16s, border-color 0.16s;
+}
+.meal-slot:hover { background: var(--pink-blush); border-color: var(--pink-main); }
+.meal-slot.filled { background: var(--pink-blush); border-style: solid; border-color: var(--border-pink); }
+.meal-slot small { font-size: 0.7rem; font-weight: 800; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.03em; }
+.meal-slot strong { font-size: 0.82rem; color: var(--text-main); line-height: 1.25; }
+
+/* Kitchen Helper */
+.helper-card {
+  background: var(--bg-card);
+  border: 2px solid #FFFFFF;
+  outline: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 18px;
+}
+.helper-input-row { display: flex; gap: 10px; margin-bottom: 12px; }
+.helper-input-row input { flex: 1; border-radius: 999px; }
+.helper-suggestions { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.helper-results { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.helper-match-card {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  display: flex; gap: 14px; align-items: center;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+}
+.helper-match-card img { width: 88px; height: 88px; object-fit: cover; border-radius: 12px; flex-shrink: 0; background: var(--pink-blush); }
+.helper-match-body { flex: 1; min-width: 0; }
+.helper-match-body h3 { font-family: var(--font-head); font-size: 1rem; margin-bottom: 4px; }
+.match-tag { display: inline-block; font-size: 0.73rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; margin: 2px 4px 2px 0; }
+.match-ok { background: var(--mint); color: var(--mint-deep); }
+.match-miss { background: var(--peach); color: var(--peach-deep); }
+
+/* Notifications */
+.notif-list { display: flex; flex-direction: column; gap: 10px; }
+.notif-item {
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  box-shadow: var(--shadow-soft);
+}
+.notif-item strong { display: block; font-size: 0.92rem; }
+.notif-item small { color: var(--text-muted); font-size: 0.76rem; }
+
+/* Profile */
+.profile-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.panel-card {
+  background: var(--bg-card);
+  border: 2px solid #FFFFFF;
+  outline: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  box-shadow: var(--shadow-soft);
+}
+.panel-card h3 { font-family: var(--font-head); font-size: 1.05rem; margin-bottom: 6px; }
+.panel-stack { display: flex; flex-direction: column; gap: 14px; }
+.profile-hero { text-align: center; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.profile-avatar-wrap {
+  position: relative;
+  width: 96px; height: 96px;
+  border-radius: 50%;
+  background: var(--pink-pastel);
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 0 0 2px var(--border-strong);
+  display: flex; align-items: center; justify-content: center;
+  font-family: var(--font-head); font-size: 2rem; color: var(--pink-deep);
+  overflow: visible;
+}
+.profile-avatar-wrap img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.avatar-edit-badge {
+  position: absolute; bottom: 0; right: 0;
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--pink-deep); color: #FFFFFF;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; border: 2px solid #FFFFFF;
+}
+.profile-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; width: 100%; margin: 10px 0; }
+.profile-stats div { background: var(--pink-blush); border-radius: 12px; padding: 10px 6px; }
+.profile-stats strong { display: block; font-family: var(--font-head); font-size: 1.2rem; color: var(--pink-deep); }
+.profile-stats span { font-size: 0.74rem; color: var(--text-muted); font-weight: 700; }
+.cat-manage-list { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+
+/* Empty State */
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: var(--bg-card);
+  border: 2px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 36px 20px;
+  color: var(--text-muted);
+}
+.empty-state strong { display: block; font-family: var(--font-head); font-size: 1.08rem; color: var(--text-main); margin-bottom: 6px; }
+
+/* Modals / Bottom Sheets */
+.modal {
+  position: fixed; inset: 0; z-index: 90;
+  display: flex; align-items: flex-end; justify-content: center;
+}
+.modal-backdrop { position: absolute; inset: 0; background: rgba(74, 43, 54, 0.36); backdrop-filter: blur(4px); }
+.modal-sheet {
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  max-height: 92dvh;
+  background: var(--bg-cream);
+  border-radius: 26px 26px 0 0;
+  border-top: 2px solid #FFFFFF;
+  padding: 12px 18px calc(22px + var(--safe-bottom));
+  overflow-y: auto;
+  box-shadow: var(--shadow-float);
+  animation: sheetUp 0.22s ease;
+}
+.modal-lg { max-width: 680px; }
+@keyframes sheetUp { from { transform: translateY(28px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
+.sheet-handle { width: 42px; height: 5px; border-radius: 99px; background: var(--border-strong); margin: 0 auto 10px; }
+.modal-top-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 10px;
+  margin-bottom: 14px;
+}
+.modal-top-bar h2 { font-family: var(--font-head); font-size: 1.25rem; }
+.modal-top-actions { display: flex; align-items: center; gap: 6px; }
+
+/* Recipe Detail */
+.detail-hero {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  background: var(--pink-blush);
+  margin-bottom: 14px;
+  border: 2px solid #FFFFFF;
+}
+.detail-hero img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.detail-body h2 { font-family: var(--font-head); font-size: 1.45rem; margin-bottom: 6px; }
+.detail-meta { display: flex; gap: 14px; flex-wrap: wrap; color: var(--text-muted); font-size: 0.86rem; font-weight: 700; margin-bottom: 14px; }
+
+/* Interactive Timer */
+.timer-box {
+  background: linear-gradient(135deg, var(--pink-blush), #FFF6F9);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 14px;
+  margin-bottom: 18px;
+}
+.timer-box-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 10px; }
+.timer-clock { font-family: var(--font-head); font-size: 1.9rem; font-weight: 700; color: var(--text-main); font-variant-numeric: tabular-nums; }
+.timer-clock.running { color: var(--pink-deep); }
+.timer-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
+.timer-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.floating-timer {
+  position: fixed;
+  left: 14px;
+  bottom: calc(82px + var(--safe-bottom));
+  z-index: 80;
+  display: flex; align-items: center; gap: 8px;
+  background: var(--text-main);
+  color: #FFFFFF;
+  padding: 9px 14px;
+  border-radius: 999px;
+  box-shadow: var(--shadow-float);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.ft-clock { font-family: var(--font-head); font-size: 0.96rem; font-variant-numeric: tabular-nums; }
+.ft-title { max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; opacity: 0.85; font-size: 0.78rem; }
+.floating-timer button {
+  background: rgba(255,255,255,0.2); border: none; color: #FFFFFF;
+  padding: 4px 9px; border-radius: 999px; font: inherit; font-size: 0.74rem; cursor: pointer;
+}
+
+/* Detail Sections */
+.detail-section { margin-top: 18px; }
+.detail-section h3 { font-family: var(--font-head); font-size: 1.05rem; margin-bottom: 8px; }
+.detail-section-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.portion-calc {
+  display: flex; justify-content: space-between; align-items: center;
+  background: var(--bg-card); border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-sm); padding: 8px 12px; margin-bottom: 10px;
+  font-weight: 700; font-size: 0.86rem;
+}
+.portion-btns { display: flex; align-items: center; gap: 10px; }
+.portion-btns button {
+  width: 30px; height: 30px; border-radius: 50%;
+  border: 1.5px solid var(--border-strong); background: var(--pink-blush);
+  color: var(--text-main); font-size: 1rem; font-weight: 800; cursor: pointer;
+}
+.check-list { list-style: none; display: flex; flex-direction: column; gap: 7px; }
+.check-list li {
+  display: flex; align-items: center; gap: 10px;
+  background: var(--bg-card); border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-sm); padding: 9px 12px; cursor: pointer; font-size: 0.9rem;
+}
+.check-list li input { width: 18px; height: 18px; accent-color: var(--pink-deep); flex-shrink: 0; }
+.check-list li.done { opacity: 0.6; text-decoration: line-through; }
+
+.step-list { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 8px; }
+.step-list li {
+  counter-increment: step;
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--bg-card); border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-sm); padding: 11px 12px; cursor: pointer; font-size: 0.9rem; line-height: 1.45;
+}
+.step-list li::before {
+  content: counter(step);
+  flex-shrink: 0; width: 24px; height: 24px; border-radius: 50%;
+  background: var(--pink-pastel); color: var(--text-main);
+  font-weight: 800; font-size: 0.78rem;
+  display: flex; align-items: center; justify-content: center;
+}
+.step-list li.done { opacity: 0.6; text-decoration: line-through; background: var(--mint); border-color: #B9DEC7; }
+
+.notes-box {
+  background: var(--butter); border: 1.5px solid #ECD89A;
+  border-radius: var(--radius-sm); padding: 12px; font-size: 0.9rem; line-height: 1.5; white-space: pre-line;
+}
+.video-card {
+  background: var(--bg-card); border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-sm); padding: 12px; display: flex; flex-direction: column; gap: 10px;
+}
+.video-card iframe { width: 100%; aspect-ratio: 16/9; border: none; border-radius: 10px; }
+
+/* Forms */
+.form-body { display: flex; flex-direction: column; gap: 13px; }
+.form-grid-2 { display: grid; grid-template-columns: 1fr; gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 5px; font-size: 0.85rem; font-weight: 700; }
+.field-head-inline { display: flex; justify-content: space-between; align-items: center; }
+.photo-upload-row { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.upload-preview { width: 76px; height: 76px; border-radius: 12px; object-fit: cover; border: 1.5px solid var(--border-pink); }
+.dynamic-rows { display: flex; flex-direction: column; gap: 8px; }
+.dyn-row { display: flex; gap: 8px; align-items: center; }
+.dyn-row .amt { max-width: 110px; }
+.dyn-row .rm-btn {
+  width: 34px; height: 34px; flex-shrink: 0; border-radius: 50%;
+  border: 1.5px solid #F2B0BF; background: #FFE8ED; color: #B43252; cursor: pointer; font-weight: 800;
+}
+.form-footer { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; flex-wrap: wrap; }
+.inline-form { display: flex; gap: 8px; margin-bottom: 14px; }
+.cat-list-editor { display: flex; flex-direction: column; gap: 8px; }
+.cat-editor-row {
+  display: flex; gap: 8px; align-items: center;
+  background: var(--bg-card); border: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-sm); padding: 8px 10px;
+}
+.cat-editor-row input { flex: 1; padding: 6px 10px; }
+
+.pick-list { display: flex; flex-direction: column; gap: 8px; max-height: 320px; overflow-y: auto; margin: 10px 0; }
+.pick-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px; border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border-pink); background: var(--bg-card);
+  cursor: pointer; text-align: left; font-family: inherit;
+}
+.pick-item:hover { background: var(--pink-blush); }
+.pick-item img { width: 48px; height: 48px; border-radius: 10px; object-fit: cover; flex-shrink: 0; }
+
+/* Bottom Nav (Mobile) */
+.bottom-nav {
+  position: fixed;
+  left: 0; right: 0; bottom: 0;
+  z-index: 60;
+  background: rgba(255, 252, 253, 0.96);
+  backdrop-filter: blur(12px);
+  border-top: 1.5px solid var(--border-pink);
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  padding: 6px 4px calc(6px + var(--safe-bottom));
+}
+.bnav-item {
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  background: none; border: none; color: var(--text-muted);
+  font-family: inherit; font-size: 0.7rem; font-weight: 700;
+  padding: 4px 2px; cursor: pointer;
+}
+.bnav-item.active { color: var(--pink-deep); }
+.bnav-item.active .ico { stroke-width: 2.4; }
+
+/* Toast */
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: calc(92px + var(--safe-bottom));
+  transform: translateX(-50%);
+  z-index: 120;
+  background: var(--text-main);
+  color: #FFFFFF;
+  padding: 10px 18px;
+  border-radius: 999px;
+  font-size: 0.86rem;
+  font-weight: 700;
+  box-shadow: var(--shadow-float);
+  max-width: 90vw;
+  text-align: center;
+}
+
+/* Responsive Breakpoints */
+@media (min-width: 640px) {
+  .form-grid-2 { grid-template-columns: repeat(2, 1fr); }
+  .recipe-grid { grid-template-columns: repeat(3, 1fr); }
+  .bites-grid { grid-template-columns: repeat(3, 1fr); }
+  .planner-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  body { padding-bottom: 32px; }
+  .desktop-nav { display: flex; }
+  .bottom-nav, .mobile-only { display: none; }
+  .hero-card { grid-template-columns: 1.25fr 0.75fr; padding: 34px; }
+  .feature-grid { grid-template-columns: repeat(4, 1fr); }
+  .recipe-grid { grid-template-columns: repeat(4, 1fr); }
+  .bites-grid { grid-template-columns: repeat(4, 1fr); }
+  .profile-layout { grid-template-columns: 320px 1fr; align-items: start; }
+  .modal { align-items: center; padding: 20px; }
+  .modal-sheet { border-radius: 26px; border: 2px solid #FFFFFF; }
+  .floating-timer { bottom: 24px; left: 24px; }
+  .toast { bottom: 26px; }
+}
+
+
+/* Final refinement: multi-menu planner + Healthy Bites ingredients */
+.planner-slot-items{display:flex;flex-direction:column;gap:5px;margin-top:6px}
+.planner-slot-items span{display:block;background:#fff7fa;border:1px solid #f0cbd8;border-radius:10px;padding:6px 8px;font-size:.88rem;text-align:left}
+.planner-slot-items .manual-menu{border-style:dashed}
+.bite-ingredient-line{color:#986176;font-size:.82rem;margin-top:5px;line-height:1.45}
+.helper-source-label{display:inline-block;margin:4px 4px 0 0;padding:3px 8px;border-radius:999px;background:#fff0f5;color:#a94770;font-size:.72rem}
+.planner-manual-entry input{border:1px solid #e8c5d2;border-radius:12px;padding:10px;background:#fff}
+
+
+/* Custom Feature Card Background & Icon */
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+.feature-card.has-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(1px);
+  z-index: 0;
+}
+.feature-card > * {
+  position: relative;
+  z-index: 1;
+}
+.feat-edit-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 3;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1.5px solid var(--border-pink);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--pink-deep);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.85rem;
+  box-shadow: 0 3px 8px rgba(173, 94, 118, 0.14);
+  transition: transform 0.15s ease, background 0.15s ease;
+}
+.feat-edit-btn:hover {
+  background: #FFFFFF;
+  transform: scale(1.08);
+}
+.feat-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 14px;
+}
+.feat-icon .feat-emoji {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+/* ==================== SPLASH / WELCOME SCREEN ==================== */
+.splash-screen {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 20px calc(28px + var(--safe-bottom));
+  background: radial-gradient(circle at top, #FFF6F9 0%, #FFE6EE 55%, #FFF4EC 100%);
+  text-align: center;
+  transition: opacity 0.45s ease, visibility 0.45s ease, transform 0.45s ease;
+}
+.splash-screen.hide {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: scale(1.03);
+}
+.splash-card {
+  width: 100%;
+  max-width: 360px;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(10px);
+  border: 2.5px solid #FFFFFF;
+  outline: 1.5px solid var(--border-pink);
+  border-radius: 30px;
+  padding: 32px 24px 28px;
+  box-shadow: 0 18px 42px rgba(197, 94, 122, 0.16);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: splashPop 0.55s cubic-bezier(.22,1,.36,1);
+}
+@keyframes splashPop {
+  from { opacity: 0; transform: translateY(18px) scale(0.95); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.splash-logo {
+  width: 84px;
+  height: 84px;
+  border-radius: 26px;
+  background: linear-gradient(145deg, #FFE0EA, #FFF5F8);
+  border: 2px solid #FFFFFF;
+  box-shadow: 0 10px 24px rgba(197, 94, 122, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  animation: splashFloat 2.4s ease-in-out infinite;
+}
+@keyframes splashFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+.splash-card h1 {
+  font-family: var(--font-head);
+  font-size: 1.65rem;
+  color: var(--pink-deep);
+  line-height: 1.2;
+}
+.splash-sub {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+.splash-tagline {
+  font-size: 0.82rem;
+  color: var(--text-muted);
+  font-style: italic;
+  margin-bottom: 6px;
+}
+.splash-enter-btn {
+  width: 100%;
+  padding: 12px 20px;
+  font-size: 0.95rem;
+  gap: 8px;
+}
+.splash-btn-icon {
+  font-size: 1.35rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.splash-hint {
+  margin-top: 2px;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  user-select: none;
+}
+.splash-hint input {
+  width: auto;
+  accent-color: var(--pink-deep);
+}
+
+/* ==================== ANTI-CROP RESPONSIVE (HP & TABLET) ==================== */
+.feature-card,
+.recipe-card,
+.bite-card,
+.day-card,
+.meal-slot,
+.hero-card,
+.panel-card {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 600px) and (max-width: 899px) {
+  .main-wrap { padding: 20px 22px 36px; }
+  .feature-grid { grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .recipe-grid, .bites-grid { grid-template-columns: repeat(3, 1fr); }
+  .planner-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 900px) {
+  .main-wrap { padding: 24px 28px 40px; }
+  .feature-grid { grid-template-columns: repeat(4, 1fr); }
+  .meal-slots { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 400px) {
+  .meal-slots { grid-template-columns: 1fr; }
+  .feature-card { padding: 14px; }
+  .hero-card { padding: 18px; }
+}
+
+/* Hybrid Kitchen Helper (Gambar 1 + Gambar 2) */
+.helper-card-v2 {
+  background: var(--bg-card);
+  border: 2.5px solid #FFFFFF;
+  outline: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-soft);
+  margin-bottom: 18px;
+}
+.helper-v2-label {
+  font-family: var(--font-head);
+  font-size: 1.15rem;
+  color: var(--text-main);
+  margin-bottom: 10px;
+  display: block;
+}
+.helper-v2-input {
+  width: 100%;
+  border-radius: 16px !important;
+  padding: 12px 14px !important;
+  margin-bottom: 12px;
+}
+.helper-v2-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.helper-v2-note {
+  background: var(--butter);
+  border: 1.5px solid #ECD89A;
+  color: #6B5624;
+  border-radius: 14px;
+  padding: 10px 13px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+.helper-chips-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+.helper-chip-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: var(--lavender);
+  border: 1.5px solid #CBB6EA;
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 700;
+}
+.helper-chip-x {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255, 255, 255, 0.85);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 800;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+.helper-results-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.helper-results-head h2 {
+  font-family: var(--font-head);
+  font-size: 1.25rem;
+  color: var(--text-main);
+}
+.helper-results-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+.helper-rec-card {
+  background: var(--bg-card);
+  border: 2px solid #FFFFFF;
+  outline: 1.5px solid var(--border-pink);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.16s ease;
+}
+.helper-rec-card:hover { transform: translateY(-3px); }
+.helper-rec-thumb {
+  aspect-ratio: 4 / 3;
+  background: var(--pink-blush);
+  overflow: hidden;
+}
+.helper-rec-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.helper-rec-body { padding: 12px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.helper-rec-title { font-family: var(--font-head); font-size: 0.98rem; color: var(--text-main); line-height: 1.25; }
+.helper-rec-meta { font-size: 0.78rem; color: var(--text-muted); font-weight: 700; }
+.helper-rec-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 2px; }
+@media (max-width: 520px) {
+  .helper-results-grid { grid-template-columns: 1fr; }
+}
+
+</style>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./supabase-config.js"></script>
+</head>
+<body>
+ 
+  <!-- ==================== HALAMAN PILIH MODE ==================== -->
+  <div id="splashScreen" class="splash-screen" role="dialog" aria-modal="true" aria-label="Pilih mode My Recipe Book">
+    <div class="splash-card">
+
+      <div class="splash-logo" aria-hidden="true">
+        <svg viewBox="0 0 40 40" width="52" height="52">
+          <rect width="40" height="40" rx="12" fill="#FFD6E0"/>
+          <rect x="9" y="8" width="22" height="24" rx="4" fill="#FFFDF9" stroke="#C96E84" stroke-width="2"/>
+          <rect x="9" y="8" width="5" height="24" rx="2" fill="#E494A6"/>
+          <path d="M22.5 19.2c-1.2-2.2-4.6-1.8-4.6.9 0 2.1 2.4 3.6 4.6 5.1 2.2-1.5 4.6-3 4.6-5.1 0-2.7-3.4-3.1-4.6-.9z" fill="#E98BA1"/>
+        </svg>
+      </div>
+
+      <h1>My Recipe Book ♡</h1>
+      <p class="splash-sub">Little Kitchen</p>
+      <p class="splash-tagline">A little space for recipes, memories &amp; inspiration.</p>
+
+      <p style="font-size:0.9rem;font-weight:800;margin:8px 0 4px;">
+        Pilih Mode Penyimpanan ♡
+      </p>
+
+      <label class="field" style="gap:6px;">
+        <span style="font-size:0.82rem;color:var(--text-main);">Nama kamu (khusus Mode Lokal)</span>
+        <input type="text" id="splashNameInput" placeholder="Masukkan nama kamu..." maxlength="40" style="text-align:center;font-weight:700;"/>
+      </label>
+
+      <button type="button" id="splashEnterBtn" class="btn btn-soft splash-enter-btn">
+        <span class="splash-btn-icon" aria-hidden="true">🌸</span>
+        <span>Mode Lokal</span>
+      </button>
+
+      <p class="tiny muted">Data tersimpan di perangkat ini.</p>
+
+      <button type="button" id="splashGoogleBtn" class="btn btn-primary splash-enter-btn">
+        <span class="splash-btn-icon" aria-hidden="true">☁️</span>
+        <span>Mode Google</span>
+      </button>
+
+      <p class="tiny muted">Login Google untuk membuka koleksi cloud kamu.</p>
+
+    </div>
+  </div>
+
+  <!-- Decorative Floating Background Accents -->
+  <div class="bg-doodles" aria-hidden="true">
+    <svg class="doodle doodle-1" viewBox="0 0 64 64"><circle cx="32" cy="36" r="18" fill="#F9CDD8" opacity=".45"/><path d="M26 20 Q32 8 38 20" fill="#B9D9C2" opacity=".6"/><circle cx="26" cy="34" r="2" fill="#FFFFFF"/><circle cx="38" cy="32" r="2" fill="#FFFFFF"/><circle cx="32" cy="42" r="2" fill="#FFFFFF"/></svg>
+    <svg class="doodle doodle-2" viewBox="0 0 64 64"><rect x="18" y="20" width="28" height="30" rx="8" fill="#E8DDF7" opacity=".55"/><path d="M24 20 V14 A8 8 0 0 1 40 14 V20" fill="none" stroke="#BFA5E3" stroke-width="4" opacity=".6"/></svg>
+    <svg class="doodle doodle-3" viewBox="0 0 64 64"><path d="M32 50 C14 38 14 20 26 18 C31 17 32 22 32 22 C32 22 33 17 38 18 C50 20 50 38 32 50Z" fill="#FFD9C7" opacity=".5"/></svg>
+  </div>
+
+  <!-- Top Navigation (Desktop & Tablet) -->
+  <header class="topbar" id="topbar">
+    <div class="topbar-inner">
+      <button type="button" class="brand" data-nav="home" aria-label="Ke Beranda">
+        <span class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" width="32" height="32">
+            <rect width="40" height="40" rx="12" fill="#FFD6E0"/>
+            <rect x="9" y="8" width="22" height="24" rx="4" fill="#FFFDF9" stroke="#C96E84" stroke-width="2"/>
+            <rect x="9" y="8" width="5" height="24" rx="2" fill="#E494A6"/>
+            <path d="M22.5 19.2c-1.2-2.2-4.6-1.8-4.6.9 0 2.1 2.4 3.6 4.6 5.1 2.2-1.5 4.6-3 4.6-5.1 0-2.7-3.4-3.1-4.6-.9z" fill="#E98BA1"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <strong>My Recipe Book ♡</strong>
+          <small id="topbarKitchenName">Little Kitchen</small>
+        </span>
+      </button>
+
+      <nav class="desktop-nav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-link active" data-nav="home">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+          <span>Beranda</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="recipes">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M6 19h13"/></svg>
+          <span>Resep</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="bites">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg>
+          <span>Healthy Bites</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="planner">
+          <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+          <span>Meal Planner</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="helper">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
+          <span>Kitchen Helper</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="notifications">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+          <span>Notifikasi</span>
+          <span class="badge-dot hidden" id="notifBadgeDot"></span>
+        </button>
+        <button type="button" class="nav-link" data-nav="profile">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+          <span>Profil</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="icon-btn mobile-only" data-nav="notifications" aria-label="Notifikasi">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M18 8a6 6 0 1 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg>
+        </button>
+        <button type="button" class="avatar-btn" data-nav="profile" aria-label="Profil">
+          <img id="topbarAvatar" src="" alt="Avatar" class="hidden" />
+          <span id="topbarAvatarFallback">S</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="main-wrap">
+    <!-- ==================== 1. BERANDA ==================== -->
+    <section id="view-home" class="view active" aria-label="Beranda">
+      <div class="hero-card">
+        <div class="hero-copy">
+          <span class="hero-pill" id="heroKitchenPill">Little Kitchen ♡</span>
+          <h1 id="homeGreeting">Hai, Sasa! ♡</h1>
+          <p class="hero-sub">Siap memasak, mencoba resep baru, atau merencanakan menu hari ini?</p>
+          <p class="hero-tagline">A little space for recipes, memories &amp; inspiration.</p>
+          <div class="hero-btns">
+            <button type="button" class="btn btn-primary" id="heroAddRecipeBtn">
+              <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+              Tambah Resep
+            </button>
+            <button type="button" class="btn btn-soft" data-nav="recipes">Lihat Koleksi</button>
+          </div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <!-- Cute Chef Girl Illustration -->
+          <svg viewBox="0 0 260 220" class="chef-svg">
+            <!-- Shelf & spice jars -->
+            <rect x="14" y="34" width="84" height="7" rx="3.5" fill="#E6C3B3"/>
+            <rect x="22" y="16" width="14" height="18" rx="4" fill="#FFF7D6" stroke="#D9A7B2" stroke-width="2"/>
+            <rect x="42" y="13" width="14" height="21" rx="4" fill="#E8DDF7" stroke="#BFA5E3" stroke-width="2"/>
+            <rect x="62" y="19" width="14" height="15" rx="4" fill="#FFD9C7" stroke="#DFA48A" stroke-width="2"/>
+            <!-- Small hanging plant -->
+            <ellipse cx="222" cy="40" rx="18" ry="12" fill="#F2D1C2"/>
+            <path d="M210 32 Q204 12 218 18 Q222 4 230 18 Q242 12 234 32Z" fill="#9FC9AE"/>
+            <!-- Soft circle backdrop -->
+            <circle cx="140" cy="122" r="78" fill="#FFE6EE"/>
+            <!-- Chef Body / Apron -->
+            <path d="M98 205 C98 164 114 148 140 148 C166 148 182 164 182 205Z" fill="#E494A6"/>
+            <path d="M114 152 L166 152 L172 205 L108 205Z" fill="#FFFDF9"/>
+            <path d="M114 152 L114 138 M166 152 L166 138" stroke="#FFFDF9" stroke-width="5" stroke-linecap="round"/>
+            <!-- Heart pocket -->
+            <path d="M140 176 c-3-5-10-4-10 2 0 5 5 8 10 11 5-3 10-6 10-11 0-6-7-7-10-2z" fill="#F29DB0"/>
+            <!-- Face -->
+            <ellipse cx="140" cy="116" rx="34" ry="30" fill="#FFE1D2"/>
+            <!-- Hair -->
+            <path d="M104 118 C100 92 114 78 140 78 C166 78 180 92 176 118 C172 104 162 96 140 96 C118 96 108 104 104 118Z" fill="#6D434D"/>
+            <circle cx="106" cy="126" r="10" fill="#6D434D"/>
+            <circle cx="174" cy="126" r="10" fill="#6D434D"/>
+            <!-- Eyes & Blush -->
+            <circle cx="128" cy="117" r="3.4" fill="#4A2B36"/>
+            <circle cx="152" cy="117" r="3.4" fill="#4A2B36"/>
+            <circle cx="129.2" cy="115.8" r="1.2" fill="#FFFFFF"/>
+            <circle cx="153.2" cy="115.8" r="1.2" fill="#FFFFFF"/>
+            <ellipse cx="119" cy="125" rx="6" ry="3.5" fill="#F7A8BA" opacity=".65"/>
+            <ellipse cx="161" cy="125" rx="6" ry="3.5" fill="#F7A8BA" opacity=".65"/>
+            <path d="M134 127 Q140 133 146 127" fill="none" stroke="#9E5668" stroke-width="2.2" stroke-linecap="round"/>
+            <!-- Chef Hat -->
+            <path d="M112 86 C100 84 96 68 108 62 C110 46 126 42 136 52 C142 40 162 42 164 58 C178 60 178 80 164 86 Z" fill="#FFFDF9" stroke="#C96E84" stroke-width="2.5"/>
+            <rect x="112" y="80" width="52" height="11" rx="5" fill="#FFF0F4" stroke="#C96E84" stroke-width="2"/>
+            <!-- Wooden Whisk / Spoon -->
+            <g transform="translate(182,130) rotate(22)">
+              <rect x="0" y="20" width="7" height="46" rx="3.5" fill="#D9A07B"/>
+              <ellipse cx="3.5" cy="12" rx="10" ry="15" fill="none" stroke="#C96E84" stroke-width="2.5"/>
+              <ellipse cx="3.5" cy="12" rx="5" ry="15" fill="none" stroke="#C96E84" stroke-width="2"/>
+            </g>
+            <!-- Cute Strawberry on Table -->
+            <g transform="translate(46,160)">
+              <path d="M18 10 C6 10 4 28 18 38 C32 28 30 10 18 10Z" fill="#F2859F"/>
+              <path d="M12 11 Q18 3 24 11" fill="#8CC19E"/>
+              <circle cx="14" cy="20" r="1.5" fill="#FFF7D6"/>
+              <circle cx="22" cy="22" r="1.5" fill="#FFF7D6"/>
+              <circle cx="18" cy="28" r="1.5" fill="#FFF7D6"/>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- 4 Main Feature Cards -->
+      <div class="feature-grid">
+        <button type="button" class="feature-card feat-pink" data-nav="recipes" data-feat-id="recipes">
+          <span class="feat-edit-btn" data-edit-feat="recipes" title="Ubah latar &amp; ikon">✎</span>
+          <span class="feat-icon" id="featIcon-recipes" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="ico-lg"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M9 8h6M9 12h6"/></svg>
+          </span>
+          <strong>My Recipe Book ♡</strong>
+          <span>Koleksi resep pribadiku, rapi dan mudah ditemukan.</span>
+          <small id="homeStatRecipes">0 resep tersimpan</small>
+        </button>
+
+        <button type="button" class="feature-card feat-lav" data-nav="bites" data-feat-id="bites">
+          <span class="feat-edit-btn" data-edit-feat="bites" title="Ubah latar &amp; ikon">✎</span>
+          <span class="feat-icon" id="featIcon-bites" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="ico-lg"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg>
+          </span>
+          <strong id="featTitle-bites">Healthy Bites ♡</strong>
+          <span>Album inspirasi makanan sehat dari media sosial.</span>
+          <small id="homeStatBites">0 inspirasi</small>
+        </button>
+
+        <button type="button" class="feature-card feat-peach" data-nav="planner" data-feat-id="planner">
+          <span class="feat-edit-btn" data-edit-feat="planner" title="Ubah latar &amp; ikon">✎</span>
+          <span class="feat-icon" id="featIcon-planner" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="ico-lg"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h3M8 18h6"/></svg>
+          </span>
+          <strong id="featTitle-planner">Meal Planner ♡</strong>
+          <span>Rencanakan menu harian dan mingguan dengan mudah.</span>
+          <small id="homeStatPlans">0 menu terjadwal</small>
+        </button>
+
+        <button type="button" class="feature-card feat-butter" data-nav="helper" data-feat-id="helper">
+          <span class="feat-edit-btn" data-edit-feat="helper" title="Ubah latar &amp; ikon">✎</span>
+          <span class="feat-icon" id="featIcon-helper" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="ico-lg"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>
+          </span>
+          <strong id="featTitle-helper">Kitchen Helper ♡</strong>
+          <span>Cari resep berdasarkan bahan yang tersedia di rumah.</span>
+          <small>Pencocokan otomatis</small>
+        </button>
+      </div>
+
+      <!-- Recent Recipes -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2>Resep Terbaru</h2>
+          <button type="button" class="text-link" data-nav="recipes">Lihat semua →</button>
+        </div>
+        <div id="homeRecentGrid" class="recipe-grid"></div>
+      </section>
+
+      <!-- This Week's Menu Preview -->
+      <section class="section-block">
+        <div class="section-head">
+          <h2>Menu Minggu Ini</h2>
+          <button type="button" class="text-link" data-nav="planner">Buka planner →</button>
+        </div>
+        <div id="homeWeekPreview" class="week-preview-strip"></div>
+      </section>
+    </section>
+
+    <!-- ==================== 2. MY RECIPE BOOK ==================== -->
+    <section id="view-recipes" class="view" aria-label="Koleksi Resep">
+      <div class="page-head">
+        <div>
+          <h1>My Recipe Book ♡</h1>
+          <p class="muted">Simpan, cari, filter, dan atur semua resep favoritmu di satu tempat.</p>
+        </div>
+        <div class="head-actions">
+          <button type="button" class="btn btn-soft" id="manageCatsBtn">Atur Kategori</button>
+          <button type="button" class="btn btn-primary" id="addRecipeBtn">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            Tambah Resep
+          </button>
+        </div>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="search-box">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="recipeSearchInput" placeholder="Cari nama resep atau bahan..." />
+        </div>
+        <select id="recipeSortSelect" aria-label="Urutkan resep">
+          <option value="newest">Terbaru</option>
+          <option value="oldest">Terlama</option>
+          <option value="az">Nama A–Z</option>
+          <option value="za">Nama Z–A</option>
+          <option value="duration">Durasi Tercepat</option>
+          <option value="fav">Favorit Dulu</option>
+        </select>
+        <label class="fav-toggle-chip">
+          <input type="checkbox" id="recipeFavOnlyCheck" />
+          <span>Favorit ♡</span>
+        </label>
+      </div>
+
+      <div id="recipeCategoryChips" class="chip-strip" role="tablist" aria-label="Filter Kategori"></div>
+
+      <div id="recipesGrid" class="recipe-grid"></div>
+    </section>
+
+    <!-- ==================== 3. HEALTHY BITES ==================== -->
+    <section id="view-bites" class="view" aria-label="Sasa's Healthy Bites">
+      <div class="page-head">
+        <div>
+          <h1 id="bitesPageTitle">Healthy Bites ♡</h1>
+          <p class="muted">A little collection of healthy food inspiration.</p>
+        </div>
+        <button type="button" class="btn btn-primary" id="addBiteBtn">
+          <svg class="ico" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+          Tambah Inspirasi
+        </button>
+      </div>
+
+      <div class="toolbar-card">
+        <div class="search-box">
+          <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input type="search" id="biteSearchInput" placeholder="Cari inspirasi menu sehat..." />
+        </div>
+        <label class="fav-toggle-chip">
+          <input type="checkbox" id="biteFavOnlyCheck" />
+          <span>Favorit ♡</span>
+        </label>
+      </div>
+
+      <div id="bitesGrid" class="bites-grid"></div>
+    </section>
+
+    <!-- ==================== 4. MEAL PLANNER ==================== -->
+    <section id="view-planner" class="view" aria-label="Sasa's Meal Planner">
+      <div class="page-head">
+        <div>
+          <h1 id="plannerPageTitle">Meal Planner ♡</h1>
+          <p class="muted">Rencanakan sarapan, makan siang, dan makan malam selama seminggu penuh.</p>
+        </div>
+        <div class="week-switcher">
+          <button type="button" class="btn btn-soft btn-sm" id="prevWeekBtn" aria-label="Minggu sebelumnya">← Sebelumnya</button>
+          <span id="weekRangeLabel" class="week-label">-</span>
+          <button type="button" class="btn btn-soft btn-sm" id="nextWeekBtn" aria-label="Minggu berikutnya">Berikutnya →</button>
+        </div>
+      </div>
+
+      <div id="plannerGrid" class="planner-grid"></div>
+    </section>
+
+    <!-- ==================== 5. KITCHEN HELPER ==================== -->
+    <section id="view-helper" class="view" aria-label="Sasa's Kitchen Helper">
+      <div class="page-head">
+        <div>
+          <h1 id="helperPageTitle">Kitchen Helper ♡</h1>
+          <p class="muted">Masukkan bahan yang ada, lalu temukan resep dari koleksimu.</p>
+        </div>
+      </div>
+
+      <div class="helper-card-v2">
+        <label for="helperIngredientInput" class="helper-v2-label">Bahan yang tersedia</label>
+        <form id="helperAddForm">
+          <input type="text" id="helperIngredientInput" class="helper-v2-input" placeholder="Contoh: Susu, telur, wortel, pisang..." />
+          <div class="helper-v2-actions">
+            <button type="submit" class="btn btn-primary" id="helperSearchBtn">🔍 Cari Resep</button>
+            <button type="button" class="btn btn-soft btn-sm" id="helperClearAllBtn">Reset</button>
+          </div>
+        </form>
+
+        <div class="helper-v2-note">
+          Pisahkan bahan dengan koma (contoh: <strong>susu, pisang</strong>) atau klik chip di bawah. Klik <strong>×</strong> pada chip untuk menghapus bahan.
+        </div>
+
+        <div class="helper-suggestions">
+          <span class="muted small">Cepat tambah:</span>
+          <button type="button" class="mini-chip" data-quick-ing="susu">Susu</button>
+          <button type="button" class="mini-chip" data-quick-ing="telur">Telur</button>
+          <button type="button" class="mini-chip" data-quick-ing="ayam">Ayam</button>
+          <button type="button" class="mini-chip" data-quick-ing="wortel">Wortel</button>
+          <button type="button" class="mini-chip" data-quick-ing="kentang">Kentang</button>
+          <button type="button" class="mini-chip" data-quick-ing="brokoli">Brokoli</button>
+          <button type="button" class="mini-chip" data-quick-ing="pisang">Pisang</button>
+          <button type="button" class="mini-chip" data-quick-ing="roti">Roti</button>
+        </div>
+
+        <div id="helperChipsList" class="helper-chips-wrap"></div>
+      </div>
+
+      <div class="helper-results-head">
+        <h2 id="helperResultsTitle">Rekomendasi Resep ♡</h2>
+        <span class="muted small" id="helperResultsCount"></span>
+      </div>
+      <div id="helperResults" class="helper-results-grid"></div>
+    </section>
+
+    <!-- ==================== 6. NOTIFIKASI ==================== -->
+    <section id="view-notifications" class="view" aria-label="Notifikasi">
+      <div class="page-head">
+        <div>
+          <h1>Notifikasi ♡</h1>
+          <p class="muted">Catatan aktivitas dapur, timer masak, dan pengingat menu hari ini.</p>
+        </div>
+        <button type="button" class="btn btn-soft btn-sm" id="clearNotifsBtn">Bersihkan</button>
+      </div>
+      <div id="notificationsList" class="notif-list"></div>
+    </section>
+
+    <!-- ==================== 7. PROFIL & PENGATURAN ==================== -->
+    <section id="view-profile" class="view" aria-label="Profil dan Pengaturan">
+      <div class="page-head">
+        <div>
+          <h1>Profil &amp; Pengaturan ♡</h1>
+          <p class="muted">Kelola profil, kategori bersama, cadangan data, dan koneksi Supabase.</p>
+        </div>
+      </div>
+
+      <div class="profile-layout">
+        <!-- Profile Card -->
+        <div class="panel-card profile-hero">
+          <div class="profile-avatar-wrap">
+            <img id="profileAvatarImg" src="" alt="Foto Profil" class="hidden" />
+            <span id="profileAvatarFallback">S</span>
+            <label class="avatar-edit-badge" title="Ubah foto profil">
+              <input type="file" id="profilePhotoInput" accept="image/*" hidden />
+              <svg class="ico-sm" viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+            </label>
+          </div>
+          <h2 id="profileDisplayName">Sasa</h2>
+          <p id="profileDisplayEmail" class="muted small">Mode Lokal · Data tersimpan di browser ini</p>
+          <div class="profile-stats">
+            <div><strong id="profStatRecipes">0</strong><span>Resep</span></div>
+            <div><strong id="profStatFavs">0</strong><span>Favorit</span></div>
+            <div><strong id="profStatBites">0</strong><span>Healthy Bites</span></div>
+          </div>
+          <button type="button" class="btn btn-soft btn-sm" id="editProfileBtn">Edit Profil</button>
+        </div>
+
+        <!-- Settings Cards -->
+        <div class="panel-stack">
+          <div class="panel-card">
+            <h3>Kategori Resep Bersama</h3>
+            <p class="muted small">Satu sumber kategori untuk seluruh halaman (filter, form tambah/edit resep).</p>
+            <div id="profileCategoriesList" class="cat-manage-list"></div>
+            <button type="button" class="btn btn-soft btn-sm" id="profileManageCatsBtn">Kelola Kategori</button>
+          </div>
+
+          <div class="panel-card">
+            <h3>Cadangan Data (Backup)</h3>
+            <p class="muted small">Ekspor semua resep, kategori, Healthy Bites, dan Meal Planner ke file <code>.json</code> atau pulihkan kapan saja.</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="exportBackupBtn">Ekspor Backup (.json)</button>
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                Impor Backup
+                <input type="file" id="importBackupInput" accept="application/json" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Sinkronisasi Akun Google (Supabase)</h3>
+            <p class="muted small">Status saat ini: <strong id="cloudStatusText">Mode Lokal (Offline-Ready)</strong>. Login dengan Google agar resep, planner &amp; foto sinkron di HP, tablet, dan laptop.</p>
+            <div class="btn-row">
+              <button type="button" class="btn btn-primary btn-sm" id="googleLoginBtn">Login dengan Google</button>
+              <button type="button" class="btn btn-soft btn-sm hidden" id="googleLogoutBtn">Logout</button>
+              <button type="button" class="btn btn-soft btn-sm" id="resetDemoBtn">Reset Contoh Data</button>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <h3>Tentang Aplikasi</h3>
+            <p class="muted small"><strong id="aboutBrandTitle">My Recipe Book ♡ — Little Kitchen</strong><br/>A little space for recipes, memories &amp; inspiration. Mendukung penyimpanan lokal, PWA offline, dan siap dihubungkan ke Supabase Authentication, Firestore, serta Storage.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Navigation (5 Menu Utama) -->
+  <nav class="bottom-nav" aria-label="Navigasi Bawah HP">
+    <button type="button" class="bnav-item active" data-nav="home">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span>Beranda</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="recipes">
+      <svg class="ico" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/></svg>
+      <span>Resep</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="bites">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg>
+      <span>Bites</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="planner">
+      <svg class="ico" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>
+      <span>Planner</span>
+    </button>
+    <button type="button" class="bnav-item" data-nav="helper">
+      <svg class="ico" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span>Helper</span>
+    </button>
+  </nav>
+
+  <!-- Floating Mini Timer -->
+  <div id="floatingTimer" class="floating-timer hidden" role="status" aria-live="polite">
+    <span class="ft-clock" id="floatingTimerClock">10:00</span>
+    <span class="ft-title" id="floatingTimerTitle">Timer</span>
+    <button type="button" id="floatingTimerToggle">Jeda</button>
+    <button type="button" id="floatingTimerClose" aria-label="Tutup timer">✕</button>
+  </div>
+
+  <!-- ==================== MODAL: DETAIL RESEP ==================== -->
+  <div id="recipeDetailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close-modal="recipeDetailModal"></div>
+    <div class="modal-sheet modal-lg">
+      <div class="sheet-handle"></div>
+      <div class="modal-top-bar">
+        <span class="pill-cat" id="detailCatBadge">Kategori</span>
+        <div class="modal-top-actions">
+          <button type="button" class="icon-btn" id="detailFavBtn" aria-label="Favorit">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          </button>
+          <button type="button" class="btn btn-soft btn-sm" id="detailEditBtn">Edit</button>
+          <button type="button" class="btn btn-danger btn-sm" id="detailDeleteBtn">Hapus</button>
+          <button type="button" class="icon-btn" data-close-modal="recipeDetailModal" aria-label="Tutup">✕</button>
+        </div>
+      </div>
+
+      <div class="detail-body">
+        <div class="detail-hero">
+          <img id="detailImg" src="" alt="Foto Resep" />
+        </div>
+        <h2 id="detailTitle">-</h2>
+        <div class="detail-meta">
+          <span id="detailDuration">Durasi: -</span>
+          <span id="detailServingsMeta">Porsi: -</span>
+        </div>
+
+        <!-- Timer Masak Interaktif -->
+        <div class="timer-box">
+          <div class="timer-box-head">
+            <div>
+              <strong>Timer Masak Interaktif</strong>
+              <p class="muted small" id="timerStatusText">Siap digunakan</p>
+            </div>
+            <div class="timer-clock" id="timerDisplay">10:00</div>
+          </div>
+          <div class="timer-presets">
+            <button type="button" class="mini-chip" data-timer-add="1">+1 mnt</button>
+            <button type="button" class="mini-chip" data-timer-add="5">+5 mnt</button>
+            <button type="button" class="mini-chip" data-timer-add="10">+10 mnt</button>
+            <button type="button" class="mini-chip" id="timerMatchRecipeBtn">Sesuai Resep</button>
+          </div>
+          <div class="timer-controls">
+            <button type="button" class="btn btn-primary btn-sm" id="timerStartPauseBtn">Mulai</button>
+            <button type="button" class="btn btn-soft btn-sm" id="timerResetBtn">Reset</button>
+            <span class="muted tiny">Timer tetap berjalan saat berpindah menu selama aplikasi masih aktif.</span>
+          </div>
+        </div>
+
+        <!-- Bahan & Kalkulator Porsi -->
+        <div class="detail-section">
+          <div class="detail-section-head">
+            <h3>Bahan &amp; Takaran</h3>
+            <button type="button" class="text-link" id="copyIngredientsBtn">Salin bahan</button>
+          </div>
+          <div class="portion-calc">
+            <span>Kalkulator Porsi</span>
+            <div class="portion-btns">
+              <button type="button" id="portionMinusBtn" aria-label="Kurangi porsi">−</button>
+              <strong id="portionLabel">2 porsi</strong>
+              <button type="button" id="portionPlusBtn" aria-label="Tambah porsi">+</button>
+            </div>
+          </div>
+          <ul id="detailIngredientsList" class="check-list"></ul>
+        </div>
+
+        <!-- Langkah Memasak -->
+        <div class="detail-section">
+          <h3>Langkah Memasak</h3>
+          <ol id="detailStepsList" class="step-list"></ol>
+        </div>
+
+        <!-- Catatan Pribadi -->
+        <div class="detail-section" id="detailNotesWrap">
+          <h3>Catatan Pribadi</h3>
+          <p id="detailNotes" class="notes-box"></p>
+        </div>
+
+        <!-- Tautan Video Resep -->
+        <div class="detail-section" id="detailVideoWrap">
+          <h3>Tautan Video Resep</h3>
+          <div id="detailVideoContent" class="video-card"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: FORM TAMBAH/EDIT RESEP ==================== -->
+  <div id="recipeFormModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="recipeFormModal"></div>
+    <div class="modal-sheet modal-lg">
+      <div class="sheet-handle"></div>
+      <div class="modal-top-bar">
+        <h2 id="recipeFormTitle">Tambah Resep Baru ♡</h2>
+        <button type="button" class="icon-btn" data-close-modal="recipeFormModal" aria-label="Tutup">✕</button>
+      </div>
+      <form id="recipeForm" class="form-body">
+        <input type="hidden" id="rfId" />
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Nama Resep *</span>
+            <input type="text" id="rfTitle" required placeholder="Contoh: Jus Pisang Oat Susu" />
+          </label>
+          <label class="field">
+            <span>Kategori *</span>
+            <select id="rfCategory" required></select>
+          </label>
+        </div>
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Durasi Memasak</span>
+            <input type="text" id="rfDuration" placeholder="Contoh: 15 menit" />
+          </label>
+          <label class="field">
+            <span>Jumlah Porsi</span>
+            <input type="number" id="rfServings" min="1" max="50" value="2" />
+          </label>
+        </div>
+
+        <div class="field">
+          <span>Foto Resep (Galeri / Kamera)</span>
+          <div class="photo-upload-row">
+            <img id="rfPhotoPreview" src="" alt="Preview" class="upload-preview hidden" />
+            <div class="btn-row">
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                Pilih Galeri
+                <input type="file" id="rfPhotoFile" accept="image/*" hidden />
+              </label>
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                Kamera
+                <input type="file" id="rfPhotoCamera" accept="image/*" capture="environment" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <div class="field-head-inline">
+            <span>Bahan-bahan</span>
+            <button type="button" class="text-link" id="rfAddIngBtn">+ Tambah bahan</button>
+          </div>
+          <div id="rfIngredientsContainer" class="dynamic-rows"></div>
+        </div>
+
+        <div class="field">
+          <div class="field-head-inline">
+            <span>Langkah Memasak</span>
+            <button type="button" class="text-link" id="rfAddStepBtn">+ Tambah langkah</button>
+          </div>
+          <div id="rfStepsContainer" class="dynamic-rows"></div>
+        </div>
+
+        <div class="form-grid-2">
+          <label class="field">
+            <span>Platform Tautan Video</span>
+            <select id="rfVideoPlatform">
+              <option value="">Tidak ada</option>
+              <option value="tiktok">TikTok</option>
+              <option value="instagram">Instagram</option>
+              <option value="youtube">YouTube</option>
+              <option value="pinterest">Pinterest</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>URL Video / Postingan</span>
+            <input type="url" id="rfVideoUrl" placeholder="https://..." />
+          </label>
+        </div>
+
+        <label class="field">
+          <span>Catatan Pribadi</span>
+          <textarea id="rfNotes" rows="3" placeholder="Tips rasa, substitusi bahan, atau kenangan tentang resep ini..."></textarea>
+        </label>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-soft" data-close-modal="recipeFormModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Resep</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KATEGORI DINAMIS ==================== -->
+  <div id="categoriesModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="categoriesModal"></div>
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-top-bar">
+        <h2>Atur Kategori Resep</h2>
+        <button type="button" class="icon-btn" data-close-modal="categoriesModal" aria-label="Tutup">✕</button>
+      </div>
+      <form id="addCategoryForm" class="inline-form">
+        <input type="text" id="newCatInput" placeholder="Nama kategori baru..." required />
+        <button type="submit" class="btn btn-primary btn-sm">Tambah</button>
+      </form>
+      <div id="categoriesManageList" class="cat-list-editor"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: HEALTHY BITES FORM ==================== -->
+  <div id="biteFormModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="biteFormModal"></div>
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-top-bar">
+        <h2 id="biteFormTitle">Tambah Inspirasi Healthy Bites</h2>
+        <button type="button" class="icon-btn" data-close-modal="biteFormModal" aria-label="Tutup">✕</button>
+      </div>
+      <form id="biteForm" class="form-body">
+        <input type="hidden" id="bfId" />
+        <div class="field">
+          <span>Foto Makanan Asli *</span>
+          <div class="photo-upload-row">
+            <img id="bfPhotoPreview" src="" alt="Preview" class="upload-preview hidden" />
+            <div class="btn-row">
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                Pilih Galeri
+                <input type="file" id="bfPhotoFile" accept="image/*" hidden />
+              </label>
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                Kamera
+                <input type="file" id="bfPhotoCamera" accept="image/*" capture="environment" hidden />
+              </label>
+            </div>
+          </div>
+        </div>
+        <label class="field">
+          <span>Nama Menu *</span>
+          <input type="text" id="bfTitle" required placeholder="Contoh: Yogurt Bowl Stroberi & Granola" />
+        </label>
+        <label class="field">
+          <span>Bahan yang digunakan (opsional)</span>
+          <textarea id="bfIngredients" rows="3" placeholder="Contoh: pisang, oat, susu, madu. Pisahkan dengan koma atau baris baru."></textarea>
+          <small class="muted">Bahan ini juga akan terbaca oleh Kitchen Helper saat mencari inspirasi.</small>
+        </label>
+        <label class="field">
+          <span>Tautan Sumber (TikTok / IG / Pinterest / YouTube)</span>
+          <input type="url" id="bfSourceUrl" placeholder="https://..." />
+        </label>
+        <label class="field">
+          <span>Catatan Pribadi</span>
+          <textarea id="bfNotes" rows="3" placeholder="Kenapa menu ini menarik untuk dicoba nanti?"></textarea>
+        </label>
+        <div class="form-footer">
+          <button type="button" class="btn btn-soft" data-close-modal="biteFormModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan Inspirasi</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: DETAIL HEALTHY BITES ==================== -->
+  <div id="biteDetailModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="biteDetailModal"></div>
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-top-bar">
+        <span class="pill-cat">Healthy Bites</span>
+        <div class="modal-top-actions">
+          <button type="button" class="icon-btn" id="bdFavBtn" aria-label="Favorit">
+            <svg class="ico" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          </button>
+          <button type="button" class="btn btn-soft btn-sm" id="bdEditBtn">Edit</button>
+          <button type="button" class="btn btn-danger btn-sm" id="bdDeleteBtn">Hapus</button>
+          <button type="button" class="icon-btn" data-close-modal="biteDetailModal" aria-label="Tutup">✕</button>
+        </div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-hero"><img id="bdImg" src="" alt="Inspirasi Menu" /></div>
+        <h2 id="bdTitle">-</h2>
+        <div id="bdIngredientsWrap" class="notes-box" style="margin:12px 0;"></div>
+        <p id="bdNotes" class="notes-box"></p>
+        <div id="bdSourceWrap"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: PILIH MENU PLANNER ==================== -->
+  <div id="plannerPickModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="plannerPickModal"></div>
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-top-bar">
+        <h2 id="plannerPickTitle">Pilih Menu</h2>
+        <button type="button" class="icon-btn" data-close-modal="plannerPickModal" aria-label="Tutup">✕</button>
+      </div>
+      <div class="field">
+        <input type="search" id="plannerPickSearch" placeholder="Cari resep dari My Recipe Book..." />
+      </div>
+      <div class="planner-manual-entry" style="padding:12px;border:1px dashed var(--border);border-radius:16px;margin:10px 0 14px;">
+        <strong>♡ Tulis menu sendiri</strong>
+        <div style="display:flex;gap:8px;margin-top:8px;">
+          <input type="text" id="plannerManualInput" placeholder="Contoh: Bubur ayam, roti bakar..." style="flex:1;min-width:0;" />
+          <button type="button" class="btn btn-primary btn-sm" id="plannerManualAddBtn">Tambah</button>
+        </div>
+        <small class="muted">Boleh menambahkan beberapa menu untuk satu waktu makan.</small>
+      </div>
+      <div id="plannerPickList" class="pick-list"></div>
+      <div class="form-footer">
+        <button type="button" class="btn btn-danger btn-sm" id="plannerRemoveBtn">Hapus dari Jadwal</button>
+        <button type="button" class="btn btn-soft btn-sm" data-close-modal="plannerPickModal">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: EDIT PROFIL ==================== -->
+  <div id="profileEditModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="profileEditModal"></div>
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-top-bar">
+        <h2>Edit Profil</h2>
+        <button type="button" class="icon-btn" data-close-modal="profileEditModal" aria-label="Tutup">✕</button>
+      </div>
+      <form id="profileEditForm" class="form-body">
+        <label class="field">
+          <span>Nama Panggilan</span>
+          <input type="text" id="peName" required placeholder="Contoh: Sasa, Rani, Nadia..." />
+        </label>
+        <label class="field">
+          <span>Nama Dapur / Kitchen (opsional)</span>
+          <input type="text" id="peKitchenName" placeholder="Kosongkan untuk otomatis: Nama's Little Kitchen" />
+          <small class="muted">Jika dikosongkan, otomatis mengikuti nama panggilanmu.</small>
+        </label>
+        <label class="field">
+          <span>Email (opsional)</span>
+          <input type="email" id="peEmail" placeholder="kamu@email.com" />
+        </label>
+        <div class="form-footer">
+          <button type="button" class="btn btn-soft" data-close-modal="profileEditModal">Batal</button>
+          <button type="submit" class="btn btn-primary">Simpan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: KUSTOMISASI KARTU BERANDA ==================== -->
+  <div id="featCustomModal" class="modal hidden" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" data-close-modal="featCustomModal"></div>
+    <div class="modal-sheet">
+      <div class="sheet-handle"></div>
+      <div class="modal-top-bar">
+        <h2 id="featCustomTitle">Ubah Tampilan Kotak ♡</h2>
+        <button type="button" class="icon-btn" data-close-modal="featCustomModal" aria-label="Tutup">✕</button>
+      </div>
+      <form id="featCustomForm" class="form-body">
+        <input type="hidden" id="fcId" />
+
+        <div class="field">
+          <span>Gambar Latar Belakang Kotak</span>
+          <div class="photo-upload-row">
+            <img id="fcBgPreview" src="" alt="Preview Latar" class="upload-preview hidden" />
+            <div class="btn-row">
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                Upload Latar
+                <input type="file" id="fcBgFile" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-danger btn-sm" id="fcBgClearBtn">Hapus Latar</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="field">
+          <span>Ikon Pojok Kiri — Pilih Emoji</span>
+          <input type="text" id="fcIconEmoji" maxlength="4" placeholder="Contoh: 📖, 🥗, 📅, 🍳" />
+          <small class="muted">Kosongkan jika ingin memakai gambar ikon upload atau ikon bawaan.</small>
+        </div>
+
+        <div class="field">
+          <span>Atau Upload Gambar Ikon Sendiri</span>
+          <div class="photo-upload-row">
+            <img id="fcIconPreview" src="" alt="Preview Ikon" class="upload-preview hidden" />
+            <div class="btn-row">
+              <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+                Upload Ikon
+                <input type="file" id="fcIconFile" accept="image/*" hidden />
+              </label>
+              <button type="button" class="btn btn-danger btn-sm" id="fcIconClearBtn">Hapus Ikon</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-footer">
+          <button type="button" class="btn btn-soft" id="fcResetAllBtn">Reset Default</button>
+          <button type="submit" class="btn btn-primary">Simpan Tampilan</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status"></div>
+
+  <script>
+/**
+ * Konfigurasi Supabase untuk My Recipe Book ♡
+ * Catatan keamanan: JANGAN pernah menaruh service account key / secret key di sini.
+ * Konfigurasi koneksi Supabase diatur melalui file supabase-config.js.
+ *
+ * Struktur koleksi yang direncanakan (privat per user):
+ *   users/{uid}/recipes
+ *   users/{uid}/categories
+ *   users/{uid}/healthyBites
+ *   users/{uid}/mealPlans
+ */
+
+
+</script>
+  <script>
+/* =========================================================
+   MY RECIPE BOOK ♡ — Sasa's Little Kitchen
+   Single-source-of-truth local state (Supabase-ready schema)
+   ========================================================= */
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'sasa_little_kitchen_v3_data';
+  // ========================================
+// STORAGE MODE
+// ========================================
+
+const LOCAL_MODE = 'local';
+const GOOGLE_MODE = 'google';
+
+let activeStorageMode = LOCAL_MODE;
+let cloudStorageReady = false;
+  const DAYS_ID = ['Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu', 'Minggu'];
+  const MEALS = [
+    { key: 'breakfast', label: 'Sarapan' },
+    { key: 'lunch', label: 'Makan Siang' },
+    { key: 'dinner', label: 'Makan Malam' }
+  ];
+
+  const DEFAULT_SVG_PLACEHOLDER = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300">
+      <rect width="400" height="300" fill="#FFF0F4"/>
+      <circle cx="200" cy="145" r="78" fill="#FFD6E0"/>
+      <circle cx="200" cy="145" r="56" fill="#FFFFFF"/>
+      <path d="M174 148 c0-16 12-26 26-26 s26 10 26 26" fill="none" stroke="#E0829A" stroke-width="6" stroke-linecap="round"/>
+      <path d="M168 156 h64" stroke="#C55E7A" stroke-width="6" stroke-linecap="round"/>
+      <text x="200" y="256" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="bold" fill="#C55E7A">My Recipe Book ♡</text>
+    </svg>`
+  );
+
+  const $ = (id) => document.getElementById(id);
+  const uid = () => 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+  const esc = (s = '') => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+  // ---------------- Default Seed Data ----------------
+  function createDefaultData() {
+    const cats = [
+      { id: 'cat_utama', name: 'Makanan Utama' },
+      { id: 'cat_sarapan', name: 'Sarapan' },
+      { id: 'cat_siang', name: 'Makan Siang' },
+      { id: 'cat_camilan', name: 'Camilan Sehat' },
+      { id: 'cat_minuman', name: 'Minuman' },
+      { id: 'cat_dessert', name: 'Dessert' },
+      { id: 'cat_sehat', name: 'Sehat' }
+    ];
+    return {
+      profile: {
+        name: 'Sasa',
+        kitchenName: '',
+        hasSetName: false,
+        email: '',
+        avatar: ''
+      },
+      categories: cats,
+      recipes: [
+        {
+          id: 'rec_1',
+          title: 'Jus Pisang Oat Susu',
+          categoryId: 'cat_minuman',
+          duration: '5 menit',
+          servings: 1,
+          photo: 'https://images.unsplash.com/photo-1553530666-ba11a7da3888?auto=format&fit=crop&w=800&q=80',
+          ingredients: [
+            { amount: '1', name: 'buah pisang matang' },
+            { amount: '2', name: 'sdm oat' },
+            { amount: '200 ml', name: 'susu rendah lemak' },
+            { amount: '1/2', name: 'sdt madu' }
+          ],
+          steps: [
+            'Potong pisang menjadi beberapa bagian agar mudah diblender.',
+            'Masukkan pisang, oat, susu, dan madu ke dalam blender.',
+            'Blender selama 45 detik hingga lembut dan creamy.',
+            'Tuang ke gelas dingin dan sajikan segera.'
+          ],
+          notes: 'Paling enak diminum pagi hari setelah didinginkan di kulkas.',
+          videoPlatform: '',
+          videoUrl: '',
+          favorite: true,
+          createdAt: Date.now() - 86400000 * 3
+        },
+        {
+          id: 'rec_2',
+          title: 'Sandwich Telur Avocado',
+          categoryId: 'cat_sarapan',
+          duration: '12 menit',
+          servings: 2,
+          photo: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?auto=format&fit=crop&w=800&q=80',
+          ingredients: [
+            { amount: '4', name: 'lembar roti gandum' },
+            { amount: '2', name: 'butir telur' },
+            { amount: '1', name: 'buah alpukat matang' },
+            { amount: '1/4', name: 'sdt lada hitam' }
+          ],
+          steps: [
+            'Panggang roti gandum sebentar hingga renyah di pinggir.',
+            'Masak telur mata sapi atau orak-arik sesuai selera.',
+            'Hancurkan alpukat dengan sedikit garam dan lada.',
+            'Susun di atas roti, potong diagonal, dan sajikan.'
+          ],
+          notes: 'Tambahkan selada atau tomat ceri biar makin segar.',
+          videoPlatform: '',
+          videoUrl: '',
+          favorite: true,
+          createdAt: Date.now() - 86400000 * 2
+        },
+        {
+          id: 'rec_3',
+          title: 'Tumis Ayam Brokoli Wortel',
+          categoryId: 'cat_utama',
+          duration: '20 menit',
+          servings: 2,
+          photo: 'https://images.unsplash.com/photo-1512058564366-18510be2db19?auto=format&fit=crop&w=800&q=80',
+          ingredients: [
+            { amount: '250 g', name: 'dada ayam potong dadu' },
+            { amount: '150 g', name: 'brokoli potong kecil' },
+            { amount: '1', name: 'buah wortel iris tipis' },
+            { amount: '2', name: 'siung bawang putih cincang' },
+            { amount: '1 1/2', name: 'sdm saus tiram' }
+          ],
+          steps: [
+            'Tumis bawang putih hingga harum dengan sedikit minyak.',
+            'Masukkan ayam, masak sampai berubah warna dan matang.',
+            'Tambahkan wortel dan sedikit air, masak 3 menit.',
+            'Masukkan brokoli dan saus tiram, aduk cepat 2 menit lalu angkat.'
+          ],
+          notes: 'Cocok banget buat menu makan siang praktis bersama nasi hangat.',
+          videoPlatform: '',
+          videoUrl: '',
+          favorite: false,
+          createdAt: Date.now() - 86400000
+        },
+        {
+          id: 'rec_4',
+          title: 'Puding Stroberi Chia',
+          categoryId: 'cat_dessert',
+          duration: '10 menit',
+          servings: 2,
+          photo: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=800&q=80',
+          ingredients: [
+            { amount: '3', name: 'sdm biji chia' },
+            { amount: '250 ml', name: 'susu atau yogurt cair' },
+            { amount: '6', name: 'buah stroberi segar' },
+            { amount: '1', name: 'sdm madu' }
+          ],
+          steps: [
+            'Campur biji chia, susu, dan madu dalam toples kaca.',
+            'Aduk rata lalu simpan di kulkas minimal 2 jam.',
+            'Beri topping potongan stroberi segar sebelum dinikmati.'
+          ],
+          notes: 'Bisa disiapkan malam sebelumnya untuk dessert atau sarapan ringan.',
+          videoPlatform: '',
+          videoUrl: '',
+          favorite: false,
+          createdAt: Date.now() - 3600000 * 5
+        }
+      ],
+      healthyBites: [
+        {
+          id: 'bite_1',
+          title: 'Yogurt Bowl Stroberi & Granola',
+          photo: 'https://images.unsplash.com/photo-1511690656952-34342bb7c2f2?auto=format&fit=crop&w=800&q=80',
+          notes: 'Ide sarapan segar yang warnanya cantik dan mengenyangkan.',
+          sourceUrl: '',
+          favorite: true,
+          createdAt: Date.now() - 86400000 * 2
+        },
+        {
+          id: 'bite_2',
+          title: 'Green Salad Bowl Alpukat',
+          photo: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?auto=format&fit=crop&w=800&q=80',
+          notes: 'Inspirasi makan siang ringan dengan dressing lemon madu.',
+          sourceUrl: '',
+          favorite: false,
+          createdAt: Date.now() - 86400000
+        }
+      ],
+      mealPlans: {}, // key: `${weekStartISO}__${dayIndex}__${mealKey}` -> recipeId
+      notifications: [
+        { id: 'n_1', text: "Selamat datang di Sasa's Little Kitchen ♡", time: 'Baru saja' }
+      ]
+    };
+  }
+
+  // ---------------- State & Persistence ----------------
+  function loadData() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw);
+        if (parsed && Array.isArray(parsed.categories) && Array.isArray(parsed.recipes)) {
+          return parsed;
+        }
+      }
+    } catch (_) {}
+    return createDefaultData();
+  }
+
+function createEmptyData() {
+  return {
+    profile: {
+      name: '',
+      kitchenName: '',
+      hasSetName: false,
+      email: '',
+      avatar: ''
+    },
+    categories: [
+      { id: 'cat_utama', name: 'Makanan Utama' },
+      { id: 'cat_sarapan', name: 'Sarapan' },
+      { id: 'cat_siang', name: 'Makan Siang' },
+      { id: 'cat_camilan', name: 'Camilan Sehat' },
+      { id: 'cat_minuman', name: 'Minuman' },
+      { id: 'cat_dessert', name: 'Dessert' },
+      { id: 'cat_sehat', name: 'Sehat' }
+    ],
+    recipes: [],
+    healthyBites: [],
+    mealPlans: {},
+    featureCards: {},
+    notifications: []
+  };
+}
+
+
+  let data = loadData();
+  data.healthyBites = (data.healthyBites || []).map(b => ({ ...b, ingredients: b.ingredients || [] }));
+  data.mealPlans = data.mealPlans || {};
+  const ui = {
+    view: 'home',
+    recipeCatFilter: 'all',
+    activeRecipeId: null,
+    activeBiteId: null,
+    baseServings: 1,
+    currentServings: 1,
+    helperIngredients: [],
+    weekOffset: 0,
+    plannerSlotKey: null,
+    rfTempPhoto: '',
+    bfTempPhoto: '',
+    timerSecondsLeft: 600,
+    timerInitialSeconds: 600,
+    timerRunning: false,
+    timerInterval: null,
+    timerLabel: 'Timer'
+  };
+
+  function saveData() {
+  try {
+    if (activeStorageMode === LOCAL_MODE) {
+      // Simpan hanya ke penyimpanan browser perangkat ini
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+      return;
+    }
+
+    if (activeStorageMode === GOOGLE_MODE && cloudStorageReady) {
+      // Simpan hanya ke Supabase, tidak ke Local Storage
+      window.saveAllToSupabase(data).catch((err) => {
+        console.error('Gagal menyimpan data ke cloud:', err);
+        showToast('Gagal menyimpan ke cloud. Periksa koneksi internet.');
+      });
+    }
+  } catch (err) {
+    console.error('Gagal menyimpan data:', err);
+    showToast('Data gagal disimpan. Silakan coba lagi.');
+  }
+}
+
+  function addNotification(text) {
+    data.notifications.unshift({
+      id: uid(),
+      text,
+      time: new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })
+    });
+    data.notifications = data.notifications.slice(0, 20);
+    saveData();
+    $('notifBadgeDot').classList.remove('hidden');
+  }
+
+  // ---------------- Toast & Helpers ----------------
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = $('toast');
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
+  }
+
+  function parseDurationMinutes(str = '') {
+    const s = String(str).toLowerCase();
+    const h = s.match(/(\d+(?:[.,]\d+)?)\s*(jam|hr|h)/);
+    const m = s.match(/(\d+(?:[.,]\d+)?)\s*(menit|mnt|min|m)/);
+    let total = 0;
+    if (h) total += parseFloat(h[1].replace(',', '.')) * 60;
+    if (m) total += parseFloat(m[1].replace(',', '.'));
+    if (!total) {
+      const bare = s.match(/(\d+)/);
+      if (bare) total = parseInt(bare[1], 10);
+    }
+    return total > 0 ? Math.round(total) : 99999;
+  }
+
+  function getCategoryName(catId) {
+    const c = data.categories.find((x) => x.id === catId);
+    return c ? c.name : 'Tanpa Kategori';
+  }
+
+  function compressImageFile(file, maxDim = 900, quality = 0.78) {
+    return new Promise((resolve, reject) => {
+      const reader = new FileReader();
+      reader.onerror = reject;
+      reader.onload = () => {
+        const img = new Image();
+        img.onerror = reject;
+        img.onload = () => {
+          const canvas = document.createElement('canvas');
+          let { width, height } = img;
+          if (width > height && width > maxDim) {
+            height = Math.round((height * maxDim) / width);
+            width = maxDim;
+          } else if (height > maxDim) {
+            width = Math.round((width * maxDim) / height);
+            height = maxDim;
+          }
+          canvas.width = width;
+          canvas.height = height;
+          canvas.getContext('2d').drawImage(img, 0, 0, width, height);
+          resolve(canvas.toDataURL('image/jpeg', quality));
+        };
+        img.src = reader.result;
+      };
+      reader.readAsDataURL(file);
+    });
+  }
+
+  // ---------------- Fraction / Portion Scaling ----------------
+  function formatScaledNum(val) {
+    if (!isFinite(val)) return '';
+    const r = Math.round(val * 100) / 100;
+    const whole = Math.floor(r);
+    const dec = Math.round((r - whole) * 100) / 100;
+    const fracs = { 0.25: '¼', 0.5: '½', 0.75: '¾' };
+    if (fracs[dec]) return whole > 0 ? `${whole} ${fracs[dec]}` : fracs[dec];
+    return String(r).replace('.', ',');
+  }
+
+  function scaleAmount(amount = '', factor = 1) {
+    if (!amount || Math.abs(factor - 1) < 0.001) return amount;
+    return String(amount).replace(/(\d+)\s+(\d+)\/(\d+)|(\d+)\/(\d+)|(\d+(?:[.,]\d+)?)/g, (m, w, n1, d1, n2, d2, num) => {
+      let base = 0;
+      if (w !== undefined) base = parseFloat(w) + parseFloat(n1) / parseFloat(d1);
+      else if (n2 !== undefined) base = parseFloat(n2) / parseFloat(d2);
+      else base = parseFloat(num.replace(',', '.'));
+      if (!base || !isFinite(base)) return m;
+      return formatScaledNum(base * factor);
+    });
+  }
+
+  // ---------------- Navigation ----------------
+  function navigateTo(viewName) {
+    ui.view = viewName;
+    document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === `view-${viewName}`));
+    document.querySelectorAll('[data-nav]').forEach((btn) => {
+      const target = btn.getAttribute('data-nav');
+      if (btn.classList.contains('nav-link') || btn.classList.contains('bnav-item')) {
+        btn.classList.toggle('active', target === viewName);
+      }
+    });
+    if (viewName === 'notifications') $('notifBadgeDot').classList.add('hidden');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    renderAll();
+  }
+
+  document.querySelectorAll('[data-nav]').forEach((btn) => {
+    btn.addEventListener('click', () => navigateTo(btn.getAttribute('data-nav')));
+  });
+
+  // Modals open/close
+  function openModal(id) { $(id).classList.remove('hidden'); document.body.style.overflow = 'hidden'; }
+  function closeModal(id) { $(id).classList.add('hidden'); document.body.style.overflow = ''; }
+  document.querySelectorAll('[data-close-modal]').forEach((el) => {
+    el.addEventListener('click', () => closeModal(el.getAttribute('data-close-modal')));
+  });
+
+  // ---------------- Rendering ----------------
+  function renderRecipeCard(r) {
+    const photo = r.photo || DEFAULT_SVG_PLACEHOLDER;
+    const catName = getCategoryName(r.categoryId);
+    return `
+      <article class="recipe-card" data-open-recipe="${esc(r.id)}">
+        <div class="card-media">
+          <img src="${esc(photo)}" alt="${esc(r.title)}" loading="lazy" />
+          <button type="button" class="card-fav-btn ${r.favorite ? 'active' : ''}" data-toggle-fav="${esc(r.id)}" aria-label="Favorit">
+            <svg class="ico-sm" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+          </button>
+        </div>
+        <div class="card-body">
+          <span class="pill-cat">${esc(catName)}</span>
+          <h3 class="card-title">${esc(r.title)}</h3>
+          <span class="card-meta">${esc(r.duration || 'Tanpa durasi')} · ${r.servings || 1} porsi</span>
+        </div>
+      </article>
+    `;
+  }
+
+  function bindRecipeCardEvents(container) {
+    container.querySelectorAll('[data-open-recipe]').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('[data-toggle-fav]')) return;
+        openRecipeDetail(card.getAttribute('data-open-recipe'));
+      });
+    });
+    container.querySelectorAll('[data-toggle-fav]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const r = data.recipes.find((x) => x.id === btn.getAttribute('data-toggle-fav'));
+        if (!r) return;
+        r.favorite = !r.favorite;
+        saveData();
+        renderAll();
+      });
+    });
+  }
+
+
+  function getDisplayName() {
+    return (data.profile.name || 'Sasa').trim() || 'Sasa';
+  }
+
+  function getKitchenName() {
+    const custom = (data.profile.kitchenName || '').trim();
+    if (custom) return custom;
+    return `${getDisplayName()}'s Little Kitchen`;
+  }
+
+  function applyBranding() {
+    const name = getDisplayName();
+    const kitchen = getKitchenName();
+    const poss = name.endsWith('s') || name.endsWith('S') ? `${name}'` : `${name}'s`;
+
+    document.title = `My Recipe Book ♡ — ${kitchen}`;
+    if ($('splashKitchenName')) $('splashKitchenName').textContent = kitchen;
+    if ($('topbarKitchenName')) $('topbarKitchenName').textContent = kitchen;
+    if ($('heroKitchenPill')) $('heroKitchenPill').textContent = `${kitchen} ♡`;
+    if ($('homeGreeting')) $('homeGreeting').textContent = `Hai, ${name}! ♡`;
+
+    if ($('featTitle-bites')) $('featTitle-bites').textContent = `${poss} Healthy Bites ♡`;
+    if ($('featTitle-planner')) $('featTitle-planner').textContent = `${poss} Meal Planner ♡`;
+    if ($('featTitle-helper')) $('featTitle-helper').textContent = `${poss} Kitchen Helper ♡`;
+
+    if ($('bitesPageTitle')) $('bitesPageTitle').textContent = `${poss} Healthy Bites ♡`;
+    if ($('plannerPageTitle')) $('plannerPageTitle').textContent = `${poss} Meal Planner ♡`;
+    if ($('helperPageTitle')) $('helperPageTitle').textContent = `${poss} Kitchen Helper ♡`;
+    if ($('aboutBrandTitle')) $('aboutBrandTitle').textContent = `My Recipe Book ♡ — ${kitchen}`;
+  }
+
+  function renderHome() {
+    applyBranding();
+    $('homeStatRecipes').textContent = `${data.recipes.length} resep tersimpan`;
+    $('homeStatBites').textContent = `${data.healthyBites.length} inspirasi`;
+    const planCount = Object.values(data.mealPlans).reduce((sum, val) => sum + normalizeMealItems(val).length, 0);
+    $('homeStatPlans').textContent = `${planCount} menu terjadwal`;
+
+    const recent = [...data.recipes].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 4);
+    $('homeRecentGrid').innerHTML = recent.length
+      ? recent.map(renderRecipeCard).join('')
+      : '<div class="empty-state"><strong>Belum ada resep</strong>Klik Tambah Resep untuk mulai mengisi dapurmu!</div>';
+    bindRecipeCardEvents($('homeRecentGrid'));
+
+    // This week preview
+    const weekStart = getWeekStartISO(0);
+    $('homeWeekPreview').innerHTML = DAYS_ID.map((day, i) => {
+      const items = MEALS.map((m) => {
+        const rid = data.mealPlans[`${weekStart}__${i}__${m.key}`];
+        const r = data.recipes.find((x) => x.id === rid);
+        return r ? `${m.label}: ${r.title}` : null;
+      }).filter(Boolean);
+      return `
+        <div class="preview-day-card">
+          <strong>${day}</strong>
+          <p>${items.length ? esc(items.join(' • ')) : 'Belum ada menu'}</p>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderCategoryChips() {
+    const strip = $('recipeCategoryChips');
+    const chips = [{ id: 'all', name: 'Semua' }, ...data.categories];
+    strip.innerHTML = chips.map((c) => `
+      <button type="button" class="cat-chip ${ui.recipeCatFilter === c.id ? 'active' : ''}" data-cat-filter="${esc(c.id)}">
+        ${esc(c.name)}
+      </button>
+    `).join('');
+    strip.querySelectorAll('[data-cat-filter]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        ui.recipeCatFilter = btn.getAttribute('data-cat-filter');
+        renderRecipes();
+      });
+    });
+  }
+
+  function renderRecipes() {
+    renderCategoryChips();
+    const q = ($('recipeSearchInput').value || '').trim().toLowerCase();
+    const sort = $('recipeSortSelect').value;
+    const favOnly = $('recipeFavOnlyCheck').checked;
+
+    let list = data.recipes.filter((r) => {
+      if (ui.recipeCatFilter !== 'all' && r.categoryId !== ui.recipeCatFilter) return false;
+      if (favOnly && !r.favorite) return false;
+      if (q) {
+        const inTitle = (r.title || '').toLowerCase().includes(q);
+        const inIng = (r.ingredients || []).some((i) => (i.name || '').toLowerCase().includes(q));
+        return inTitle || inIng;
+      }
+      return true;
+    });
+
+    if (sort === 'newest') list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    else if (sort === 'oldest') list.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    else if (sort === 'az') list.sort((a, b) => (a.title || '').localeCompare(b.title || ''));
+    else if (sort === 'za') list.sort((a, b) => (b.title || '').localeCompare(a.title || ''));
+    else if (sort === 'duration') list.sort((a, b) => parseDurationMinutes(a.duration) - parseDurationMinutes(b.duration));
+    else if (sort === 'fav') list.sort((a, b) => (b.favorite ? 1 : 0) - (a.favorite ? 1 : 0));
+
+    $('recipesGrid').innerHTML = list.length
+      ? list.map(renderRecipeCard).join('')
+      : '<div class="empty-state"><strong>Tidak ada resep ditemukan</strong>Coba ubah filter kategori atau tambahkan resep baru.</div>';
+    bindRecipeCardEvents($('recipesGrid'));
+  }
+
+  function renderBites() {
+    const q = ($('biteSearchInput').value || '').trim().toLowerCase();
+    const favOnly = $('biteFavOnlyCheck').checked;
+    const list = data.healthyBites.filter((b) => {
+      if (favOnly && !b.favorite) return false;
+      if (q && !(b.title || '').toLowerCase().includes(q) && !(b.notes || '').toLowerCase().includes(q) && !(Array.isArray(b.ingredients) ? b.ingredients.join(' ') : (b.ingredients || '')).toLowerCase().includes(q)) return false;
+      return true;
+    });
+    $('bitesGrid').innerHTML = list.length
+      ? list.map((b) => `
+          <article class="bite-card" data-open-bite="${esc(b.id)}">
+            <div class="card-media">
+              <img src="${esc(b.photo || DEFAULT_SVG_PLACEHOLDER)}" alt="${esc(b.title)}" loading="lazy" />
+              <button type="button" class="card-fav-btn ${b.favorite ? 'active' : ''}" data-bite-fav="${esc(b.id)}" aria-label="Favorit">
+                <svg class="ico-sm" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6.5 5.5 5.5 0 0 1 21.5 12c-2.5 4.5-9.5 9-9.5 9z"/></svg>
+              </button>
+            </div>
+            <div class="card-body">
+              <h3 class="card-title">${esc(b.title)}</h3>
+              ${b.ingredients && (Array.isArray(b.ingredients) ? b.ingredients.length : String(b.ingredients).trim()) ? `<p class="bite-ingredient-line">🥑 ${esc(Array.isArray(b.ingredients) ? b.ingredients.join(' · ') : b.ingredients)}</p>` : ''}
+            </div>
+          </article>
+        `).join('')
+      : '<div class="empty-state"><strong>Album Healthy Bites masih kosong</strong>Unggah foto inspirasi makanan sehatmu!</div>';
+
+    $('bitesGrid').querySelectorAll('[data-open-bite]').forEach((card) => {
+      card.addEventListener('click', (e) => {
+        if (e.target.closest('[data-bite-fav]')) return;
+        openBiteDetail(card.getAttribute('data-open-bite'));
+      });
+    });
+    $('bitesGrid').querySelectorAll('[data-bite-fav]').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const b = data.healthyBites.find((x) => x.id === btn.getAttribute('data-bite-fav'));
+        if (!b) return;
+        b.favorite = !b.favorite;
+        saveData();
+        renderBites();
+      });
+    });
+  }
+
+  // ---------------- Meal Planner ----------------
+  function getWeekStartDate(offsetWeeks = 0) {
+    const now = new Date();
+    const day = now.getDay(); // 0=Sun..6=Sat
+    const diffToMon = (day === 0 ? -6 : 1 - day) + offsetWeeks * 7;
+    const mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMon);
+    return mon;
+  }
+
+  function getWeekStartISO(offsetWeeks = 0) {
+    const d = getWeekStartDate(offsetWeeks);
+    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+  }
+
+
+  function normalizeMealItems(value) {
+    if (Array.isArray(value)) return value.map((item) => typeof item === 'string' ? { type: 'manual', text: item } : item).filter(Boolean);
+    if (typeof value === 'string' && value) return [{ type: 'recipe', recipeId: value }];
+    return [];
+  }
+
+  function renderPlanner() {
+    const mon = getWeekStartDate(ui.weekOffset);
+    const sun = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + 6);
+    const fmt = (d) => d.toLocaleDateString('id-ID', { day: 'numeric', month: 'short' });
+    $('weekRangeLabel').textContent = `${fmt(mon)} – ${fmt(sun)}`;
+    const weekISO = getWeekStartISO(ui.weekOffset);
+
+    $('plannerGrid').innerHTML = DAYS_ID.map((dayName, dayIdx) => {
+      const dateObj = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + dayIdx);
+      const slotsHtml = MEALS.map((m) => {
+        const key = `${weekISO}__${dayIdx}__${m.key}`;
+        const items = normalizeMealItems(data.mealPlans[key]);
+        const titles = items.map((item) => {
+          if (item.type === 'recipe') return data.recipes.find((r) => r.id === item.recipeId)?.title || '';
+          return item.text || '';
+        }).filter(Boolean);
+        return `
+          <button type="button" class="meal-slot ${titles.length ? 'filled' : ''}" data-slot-key="${esc(key)}" data-slot-label="${dayName} · ${m.label}">
+            <small>${m.label}</small>
+            ${titles.length
+              ? `<div class="planner-slot-items">${titles.map((t, i) => `<span>${esc(t)}</span>`).join('')}</div><strong style="font-size:.78rem;color:#b45d7e;">＋ Tambah / Edit</strong>`
+              : '<strong>＋ Tulis menu</strong>'}
+          </button>
+        `;
+      }).join('');
+      return `
+        <div class="day-card">
+          <div class="day-card-head">
+            <strong>${dayName}</strong>
+            <span>${fmt(dateObj)}</span>
+          </div>
+          <div class="meal-slots">${slotsHtml}</div>
+        </div>
+      `;
+    }).join('');
+
+    $('plannerGrid').querySelectorAll('[data-slot-key]').forEach((btn) => {
+      btn.addEventListener('click', () => openPlannerPicker(btn.getAttribute('data-slot-key'), btn.getAttribute('data-slot-label')));
+    });
+  }
+
+  function openPlannerPicker(slotKey, label) {
+    ui.plannerSlotKey = slotKey;
+    $('plannerPickTitle').textContent = `Menu: ${label}`;
+    $('plannerPickSearch').value = '';
+    $('plannerManualInput').value = '';
+    renderPlannerPickList();
+    openModal('plannerPickModal');
+  }
+
+  function renderPlannerPickList() {
+    const q = ($('plannerPickSearch').value || '').trim().toLowerCase();
+    const current = normalizeMealItems(data.mealPlans[ui.plannerSlotKey]);
+    const list = data.recipes.filter((r) => !q || r.title.toLowerCase().includes(q));
+    const recipeHtml = list.map((r) => {
+      const selected = current.some((x) => x.type === 'recipe' && x.recipeId === r.id);
+      return `
+        <button type="button" class="pick-item" data-pick-recipe="${esc(r.id)}">
+          <img src="${esc(r.photo || DEFAULT_SVG_PLACEHOLDER)}" alt="" />
+          <div style="flex:1">
+            <strong>${esc(r.title)}</strong><br/>
+            <small class="muted">${esc(getCategoryName(r.categoryId))} · ${esc(r.duration || '-')}</small>
+          </div>
+          <span>${selected ? '✓ Ditambahkan' : '＋'}</span>
+        </button>
+      `;
+    }).join('');
+    const manualHtml = current.filter((x) => x.type === 'manual').map((x, i) => `
+      <div class="pick-item" style="justify-content:space-between;">
+        <div><strong>${esc(x.text)}</strong><br/><small class="muted">Menu yang kamu tulis sendiri</small></div>
+        <button type="button" class="btn btn-danger btn-sm" data-remove-manual="${i}">Hapus</button>
+      </div>
+    `).join('');
+    $('plannerPickList').innerHTML = `
+      ${current.length ? `<p class="small muted" style="margin:8px 0;">Menu di jadwal ini (${current.length})</p>${manualHtml}` : ''}
+      <p class="small muted" style="margin:12px 0 6px;">Atau pilih dari My Recipe Book</p>
+      ${recipeHtml || '<p class="muted small">Tidak ada resep yang cocok. Kamu tetap bisa menulis menu sendiri di atas.</p>'}
+    `;
+
+    $('plannerPickList').querySelectorAll('[data-pick-recipe]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const items = normalizeMealItems(data.mealPlans[ui.plannerSlotKey]);
+        const id = btn.getAttribute('data-pick-recipe');
+        const idx = items.findIndex((x) => x.type === 'recipe' && x.recipeId === id);
+        if (idx >= 0) items.splice(idx, 1);
+        else items.push({ type: 'recipe', recipeId: id });
+        data.mealPlans[ui.plannerSlotKey] = items;
+        saveData(); renderPlanner(); renderPlannerPickList();
+      });
+    });
+    $('plannerPickList').querySelectorAll('[data-remove-manual]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const items = normalizeMealItems(data.mealPlans[ui.plannerSlotKey]);
+        const manual = items.filter((x) => x.type === 'manual');
+        const removeIndex = Number(btn.getAttribute('data-remove-manual'));
+        const target = manual[removeIndex];
+        const idx = items.indexOf(target);
+        if (idx >= 0) items.splice(idx, 1);
+        data.mealPlans[ui.plannerSlotKey] = items;
+        saveData(); renderPlanner(); renderPlannerPickList();
+      });
+    });
+  }
+
+  // ---------------- Kitchen Helper ----------------
+
+  function renderHelperChips() {
+    const chipsBox = $('helperChipsList');
+    if (!chipsBox) return;
+    if (!ui.helperIngredients.length) {
+      chipsBox.innerHTML = '';
+      return;
+    }
+    chipsBox.innerHTML = ui.helperIngredients.map((ing, idx) => `
+      <span class="helper-chip-pill">
+        <span>${esc(ing)}</span>
+        <button type="button" class="helper-chip-x" data-remove-chip="${idx}" aria-label="Hapus ${esc(ing)}">×</button>
+      </span>
+    `).join('');
+    chipsBox.querySelectorAll('[data-remove-chip]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const idx = Number(btn.getAttribute('data-remove-chip'));
+        ui.helperIngredients.splice(idx, 1);
+        renderHelper();
+      });
+    });
+  }
+
+  function renderHelper() {
+    renderHelperChips();
+    const host = $('helperResults');
+    const titleEl = $('helperResultsTitle');
+    const countEl = $('helperResultsCount');
+    const rawInput = ($('helperIngredientInput')?.value || '').trim();
+
+    const parsedInput = rawInput
+      ? rawInput.split(',').map((s) => s.trim().toLowerCase()).filter(Boolean)
+      : [];
+    const chipQueries = ui.helperIngredients.map((x) => x.toLowerCase().trim()).filter(Boolean);
+    const queries = [...new Set([...chipQueries, ...parsedInput])];
+
+    if (!queries.length) {
+      if (titleEl) titleEl.textContent = 'Rekomendasi Resep ♡';
+      if (countEl) countEl.textContent = `${data.recipes.length} resep`;
+      const recs = data.recipes.slice(0, 6);
+      host.innerHTML = recs.length
+        ? recs.map((r) => `
+            <article class="helper-rec-card" data-open-recipe="${esc(r.id)}">
+              <div class="helper-rec-thumb"><img src="${esc(r.photo || DEFAULT_SVG_PLACEHOLDER)}" alt="${esc(r.title)}" loading="lazy" /></div>
+              <div class="helper-rec-body">
+                <h3 class="helper-rec-title">${esc(r.title)}</h3>
+                <span class="helper-rec-meta">⏱ ${esc(r.duration || '-')} · ${esc(getCategoryName(r.categoryId))}</span>
+              </div>
+            </article>
+          `).join('')
+        : '<div class="empty-state"><strong>Belum ada resep</strong>Tambahkan resep dulu di My Recipe Book.</div>';
+      bindRecipeCardEvents(host);
+      return;
+    }
+
+    const recipeMatches = data.recipes.map((r) => {
+      const names = (r.ingredients || []).map((i) => `${i.name || ''}`.toLowerCase());
+      const matched = queries.filter((q) => names.some((n) => n.includes(q) || q.includes(n)));
+      const missing = names.filter((n) => !queries.some((q) => n.includes(q) || q.includes(n))).slice(0, 3);
+      return { kind: 'recipe', item: r, matched, missing };
+    }).filter((x) => x.matched.length).sort((a, b) => b.matched.length - a.matched.length);
+
+    const biteMatches = data.healthyBites.map((b) => {
+      const names = (Array.isArray(b.ingredients) ? b.ingredients : String(b.ingredients || '').split(/[,\n]/)).map((x) => String(x).toLowerCase().trim()).filter(Boolean);
+      const matched = queries.filter((q) => names.some((n) => n.includes(q) || q.includes(n)));
+      const missing = names.filter((n) => !queries.some((q) => n.includes(q) || q.includes(n))).slice(0, 3);
+      return { kind: 'bite', item: b, matched, missing };
+    }).filter((x) => x.matched.length).sort((a, b) => b.matched.length - a.matched.length);
+
+    const all = [...recipeMatches, ...biteMatches];
+    if (titleEl) titleEl.textContent = `Hasil Pencocokan (${queries.join(', ')}) ♡`;
+    if (countEl) countEl.textContent = `${all.length} cocok`;
+
+    if (!all.length) {
+      host.innerHTML = '<div class="empty-state"><strong>Belum ada yang cocok</strong>Coba kata kunci bahan lain atau klik × pada chip untuk menghapus filter.</div>';
+      return;
+    }
+
+    host.innerHTML = all.map(({ kind, item, matched, missing }) => `
+      <article class="helper-rec-card" ${kind === 'recipe' ? `data-open-recipe="${esc(item.id)}"` : `data-open-bite="${esc(item.id)}"`}>
+        <div class="helper-rec-thumb"><img src="${esc(item.photo || DEFAULT_SVG_PLACEHOLDER)}" alt="${esc(item.title)}" loading="lazy" /></div>
+        <div class="helper-rec-body">
+          <h3 class="helper-rec-title">${esc(item.title)}</h3>
+          <span class="helper-rec-meta">${kind === 'recipe' ? `⏱ ${esc(item.duration || '-')}` : '🥑 Healthy Bites'} · ${matched.length} cocok</span>
+          <div class="helper-rec-tags">
+            ${matched.map((m) => `<span class="match-tag match-ok">✓ ${esc(m)}</span>`).join('')}
+            ${missing.map((m) => `<span class="match-tag match-miss">− ${esc(m)}</span>`).join('')}
+          </div>
+        </div>
+      </article>
+    `).join('');
+    bindRecipeCardEvents(host);
+    host.querySelectorAll('[data-open-bite]').forEach((card) => card.addEventListener('click', () => openBiteDetail(card.getAttribute('data-open-bite'))));
+  }
+
+  // ---------------- Notifications & Profile ----------------
+  function renderNotifications() {
+    $('notificationsList').innerHTML = data.notifications.length
+      ? data.notifications.map((n) => `
+          <div class="notif-item">
+            <strong>${esc(n.text)}</strong>
+            <small>${esc(n.time)}</small>
+          </div>
+        `).join('')
+      : '<div class="empty-state"><strong>Belum ada notifikasi</strong>Aktivitas dapurmu akan muncul di sini.</div>';
+  }
+
+  function renderProfile() {
+    const p = data.profile;
+    $('profileDisplayName').textContent = p.name || 'Sasa';
+    $('profileDisplayEmail').textContent = p.email ? p.email : 'Mode Lokal · Data tersimpan di browser ini';
+    $('profStatRecipes').textContent = data.recipes.length;
+    $('profStatFavs').textContent = data.recipes.filter((r) => r.favorite).length;
+    $('profStatBites').textContent = data.healthyBites.length;
+
+    const hasAv = Boolean(p.avatar);
+    $('topbarAvatar').classList.toggle('hidden', !hasAv);
+    $('topbarAvatarFallback').classList.toggle('hidden', hasAv);
+    $('profileAvatarImg').classList.toggle('hidden', !hasAv);
+    $('profileAvatarFallback').classList.toggle('hidden', hasAv);
+    if (hasAv) {
+      $('topbarAvatar').src = p.avatar;
+      $('profileAvatarImg').src = p.avatar;
+    } else {
+      const ch = (p.name || 'S').charAt(0).toUpperCase();
+      $('topbarAvatarFallback').textContent = ch;
+      $('profileAvatarFallback').textContent = ch;
+    }
+
+    $('profileCategoriesList').innerHTML = data.categories.map((c) => `<span class="pill-cat">${esc(c.name)}</span>`).join('');
+  }
+
+  function renderAll() {
+    renderHome();
+    renderRecipes();
+    renderBites();
+    renderPlanner();
+    renderHelper();
+    renderNotifications();
+    renderProfile();
+  }
+
+  // ---------------- Recipe Detail + Portion Calc + Timer ----------------
+  function openRecipeDetail(id) {
+    const r = data.recipes.find((x) => x.id === id);
+    if (!r) return;
+    ui.activeRecipeId = id;
+    ui.baseServings = Math.max(1, parseInt(r.servings, 10) || 1);
+    ui.currentServings = ui.baseServings;
+
+    $('detailCatBadge').textContent = getCategoryName(r.categoryId);
+    $('detailImg').src = r.photo || DEFAULT_SVG_PLACEHOLDER;
+    $('detailTitle').textContent = r.title;
+    $('detailDuration').textContent = `Durasi: ${r.duration || '-'}`;
+    $('detailServingsMeta').textContent = `Porsi awal: ${ui.baseServings}`;
+    $('detailFavBtn').classList.toggle('fav-active', Boolean(r.favorite));
+
+    renderDetailIngredients(r);
+
+    $('detailStepsList').innerHTML = (r.steps?.length)
+      ? r.steps.map((s) => `<li><span>${esc(s)}</span></li>`).join('')
+      : '<li class="muted" style="cursor:default;">Belum ada langkah memasak.</li>';
+    $('detailStepsList').querySelectorAll('li').forEach((li) => {
+      li.addEventListener('click', () => li.classList.toggle('done'));
+    });
+
+    $('detailNotesWrap').classList.toggle('hidden', !r.notes);
+    $('detailNotes').textContent = r.notes || '';
+
+    renderVideoBlock(r);
+
+    if (!ui.timerRunning) {
+      const m = parseDurationMinutes(r.duration);
+      ui.timerLabel = r.title;
+      setTimerMinutes(m < 99999 ? m : 10);
+    }
+
+    openModal('recipeDetailModal');
+  }
+
+  function renderDetailIngredients(r) {
+    const factor = ui.currentServings / ui.baseServings;
+    $('portionLabel').textContent = `${ui.currentServings} porsi`;
+    $('detailIngredientsList').innerHTML = (r.ingredients?.length)
+      ? r.ingredients.map((i) => {
+          const amt = scaleAmount(i.amount, factor);
+          return `<li><input type="checkbox" /><span>${amt ? `<strong>${esc(amt)}</strong> ` : ''}${esc(i.name)}</span></li>`;
+        }).join('')
+      : '<li class="muted">Belum ada daftar bahan.</li>';
+
+    $('detailIngredientsList').querySelectorAll('li').forEach((li) => {
+      const cb = li.querySelector('input');
+      if (!cb) return;
+      li.addEventListener('click', (e) => {
+        if (e.target !== cb) cb.checked = !cb.checked;
+        li.classList.toggle('done', cb.checked);
+      });
+    });
+  }
+
+  function renderVideoBlock(r) {
+    const wrap = $('detailVideoWrap');
+    const box = $('detailVideoContent');
+    if (!r.videoUrl) { wrap.classList.add('hidden'); return; }
+    wrap.classList.remove('hidden');
+    let embed = '';
+    if (/youtu\.be|youtube\.com/i.test(r.videoUrl)) {
+      const m = r.videoUrl.match(/(?:v=|youtu\.be\/|shorts\/)([A-Za-z0-9_-]{6,})/);
+      if (m) embed = `<iframe src="https://www.youtube.com/embed/${m[1]}" allowfullscreen loading="lazy"></iframe>`;
+    }
+    const label = (r.videoPlatform || 'Sumber Video').toUpperCase();
+    box.innerHTML = `
+      ${embed}
+      <div class="btn-row" style="justify-content:space-between;">
+        <span class="small muted">Platform: <strong>${esc(label)}</strong></span>
+        <a href="${esc(r.videoUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">Buka Tautan Video ↗</a>
+      </div>
+    `;
+  }
+
+  // ---------------- Interactive Cooking Timer ----------------
+  function fmtClock(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    const h = Math.floor(s / 3600);
+    const m = Math.floor((s % 3600) / 60);
+    const r = s % 60;
+    const p = (n) => String(n).padStart(2, '0');
+    return h > 0 ? `${h}:${p(m)}:${p(r)}` : `${p(m)}:${p(r)}`;
+  }
+
+  function playBell() {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      const ctx = new AC();
+      [0, 0.35].forEach((d, idx) => {
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.frequency.value = idx ? 1046 : 880;
+        g.gain.setValueAtTime(0.001, ctx.currentTime + d);
+        g.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + d + 0.03);
+        g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + d + 0.3);
+        osc.connect(g); g.connect(ctx.destination);
+        osc.start(ctx.currentTime + d); osc.stop(ctx.currentTime + d + 0.32);
+      });
+    } catch (_) {}
+  }
+
+  function syncTimerUI() {
+    const txt = fmtClock(ui.timerSecondsLeft);
+    $('timerDisplay').textContent = txt;
+    $('timerDisplay').classList.toggle('running', ui.timerRunning);
+    $('timerStartPauseBtn').textContent = ui.timerRunning ? 'Pause' : (ui.timerSecondsLeft < ui.timerInitialSeconds && ui.timerSecondsLeft > 0 ? 'Lanjutkan' : 'Mulai');
+    $('timerStatusText').textContent = ui.timerRunning ? 'Sedang berjalan...' : (ui.timerSecondsLeft === 0 ? 'Waktu memasak selesai!' : 'Siap digunakan');
+
+    const showFloat = ui.timerRunning || (ui.timerSecondsLeft > 0 && ui.timerSecondsLeft < ui.timerInitialSeconds);
+    $('floatingTimer').classList.toggle('hidden', !showFloat);
+    $('floatingTimerClock').textContent = txt;
+    $('floatingTimerTitle').textContent = ui.timerLabel || 'Timer';
+    $('floatingTimerToggle').textContent = ui.timerRunning ? 'Pause' : 'Lanjut';
+  }
+
+  function stopTimer() {
+    if (ui.timerInterval) { clearInterval(ui.timerInterval); ui.timerInterval = null; }
+    ui.timerRunning = false;
+  }
+
+  function setTimerMinutes(mins) {
+    stopTimer();
+    const s = Math.max(60, Math.round(mins) * 60);
+    ui.timerInitialSeconds = s;
+    ui.timerSecondsLeft = s;
+    syncTimerUI();
+  }
+
+  function toggleTimer() {
+    if (ui.timerRunning) { stopTimer(); syncTimerUI(); return; }
+    if (ui.timerSecondsLeft <= 0) ui.timerSecondsLeft = ui.timerInitialSeconds;
+    ui.timerRunning = true;
+    syncTimerUI();
+    ui.timerInterval = setInterval(() => {
+      ui.timerSecondsLeft -= 1;
+      if (ui.timerSecondsLeft <= 0) {
+        ui.timerSecondsLeft = 0;
+        stopTimer();
+        syncTimerUI();
+        playBell();
+        if (navigator.vibrate) navigator.vibrate([200, 100, 200]);
+        addNotification(`⏰ Timer selesai: ${ui.timerLabel}`);
+        showToast('⏰ Waktu memasak sudah selesai! ♡');
+        return;
+      }
+      syncTimerUI();
+    }, 1000);
+  }
+
+  // ---------------- Recipe Form (Add/Edit) ----------------
+  function populateCategorySelect(selectedId = '') {
+    $('rfCategory').innerHTML = data.categories.map((c) =>
+      `<option value="${esc(c.id)}" ${c.id === selectedId ? 'selected' : ''}>${esc(c.name)}</option>`
+    ).join('');
+  }
+
+  function addIngredientRow(amount = '', name = '') {
+    const row = document.createElement('div');
+    row.className = 'dyn-row';
+    row.innerHTML = `
+      <input type="text" class="amt" placeholder="Takaran" value="${esc(amount)}" />
+      <input type="text" class="iname" placeholder="Nama bahan" value="${esc(name)}" />
+      <button type="button" class="rm-btn" aria-label="Hapus">×</button>
+    `;
+    row.querySelector('.rm-btn').addEventListener('click', () => row.remove());
+    $('rfIngredientsContainer').appendChild(row);
+  }
+
+  function addStepRow(text = '') {
+    const row = document.createElement('div');
+    row.className = 'dyn-row';
+    row.innerHTML = `
+      <input type="text" class="stext" placeholder="Tulis langkah memasak..." value="${esc(text)}" />
+      <button type="button" class="rm-btn" aria-label="Hapus">×</button>
+    `;
+    row.querySelector('.rm-btn').addEventListener('click', () => row.remove());
+    $('rfStepsContainer').appendChild(row);
+  }
+
+  function openRecipeForm(recipe = null) {
+    $('recipeFormTitle').textContent = recipe ? 'Edit Resep ♡' : 'Tambah Resep Baru ♡';
+    $('rfId').value = recipe ? recipe.id : '';
+    $('rfTitle').value = recipe ? recipe.title : '';
+    populateCategorySelect(recipe ? recipe.categoryId : data.categories[0]?.id);
+    $('rfDuration').value = recipe ? (recipe.duration || '') : '';
+    $('rfServings').value = recipe ? (recipe.servings || 1) : 2;
+    $('rfVideoPlatform').value = recipe ? (recipe.videoPlatform || '') : '';
+    $('rfVideoUrl').value = recipe ? (recipe.videoUrl || '') : '';
+    $('rfNotes').value = recipe ? (recipe.notes || '') : '';
+    ui.rfTempPhoto = recipe ? (recipe.photo || '') : '';
+    $('rfPhotoPreview').src = ui.rfTempPhoto;
+    $('rfPhotoPreview').classList.toggle('hidden', !ui.rfTempPhoto);
+
+    $('rfIngredientsContainer').innerHTML = '';
+    if (recipe?.ingredients?.length) recipe.ingredients.forEach((i) => addIngredientRow(i.amount, i.name));
+    else addIngredientRow();
+
+    $('rfStepsContainer').innerHTML = '';
+    if (recipe?.steps?.length) recipe.steps.forEach((s) => addStepRow(s));
+    else addStepRow();
+
+    openModal('recipeFormModal');
+  }
+
+  // ---------------- Category Manager ----------------
+  function renderCategoriesManager() {
+    $('categoriesManageList').innerHTML = data.categories.map((c) => `
+      <div class="cat-editor-row">
+        <input type="text" value="${esc(c.name)}" data-cat-edit="${esc(c.id)}" />
+        <button type="button" class="btn btn-soft btn-sm" data-cat-save="${esc(c.id)}">Simpan</button>
+        <button type="button" class="btn btn-danger btn-sm" data-cat-del="${esc(c.id)}">Hapus</button>
+      </div>
+    `).join('');
+
+    $('categoriesManageList').querySelectorAll('[data-cat-save]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-cat-save');
+        const input = $('categoriesManageList').querySelector(`[data-cat-edit="${id}"]`);
+        const val = input.value.trim();
+        if (!val) return;
+        const cat = data.categories.find((x) => x.id === id);
+        if (cat) cat.name = val;
+        saveData();
+        renderAll();
+        showToast('Nama kategori diperbarui');
+      });
+    });
+
+    $('categoriesManageList').querySelectorAll('[data-cat-del]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        if (data.categories.length <= 1) { showToast('Minimal harus ada 1 kategori.'); return; }
+        const id = btn.getAttribute('data-cat-del');
+        data.categories = data.categories.filter((x) => x.id !== id);
+        const fallbackId = data.categories[0].id;
+        data.recipes.forEach((r) => { if (r.categoryId === id) r.categoryId = fallbackId; });
+        if (ui.recipeCatFilter === id) ui.recipeCatFilter = 'all';
+        saveData();
+        renderCategoriesManager();
+        renderAll();
+        showToast('Kategori dihapus');
+      });
+    });
+  }
+
+  // ---------------- Healthy Bites Modals ----------------
+  function openBiteForm(bite = null) {
+    $('biteFormTitle').textContent = bite ? 'Edit Inspirasi' : 'Tambah Inspirasi Healthy Bites';
+    $('bfId').value = bite ? bite.id : '';
+    $('bfTitle').value = bite ? bite.title : '';
+    $('bfSourceUrl').value = bite ? (bite.sourceUrl || '') : '';
+    $('bfIngredients').value = bite ? (Array.isArray(bite.ingredients) ? bite.ingredients.join(', ') : (bite.ingredients || '')) : '';
+    $('bfNotes').value = bite ? (bite.notes || '') : '';
+    ui.bfTempPhoto = bite ? (bite.photo || '') : '';
+    $('bfPhotoPreview').src = ui.bfTempPhoto;
+    $('bfPhotoPreview').classList.toggle('hidden', !ui.bfTempPhoto);
+    openModal('biteFormModal');
+  }
+
+  function openBiteDetail(id) {
+    const b = data.healthyBites.find((x) => x.id === id);
+    if (!b) return;
+    ui.activeBiteId = id;
+    $('bdImg').src = b.photo || DEFAULT_SVG_PLACEHOLDER;
+    $('bdTitle').textContent = b.title;
+    $('bdNotes').textContent = b.notes || 'Tidak ada catatan pribadi.';
+    const ing = Array.isArray(b.ingredients) ? b.ingredients : String(b.ingredients || '').split(/[,\n]/).map(x => x.trim()).filter(Boolean);
+    $('bdIngredientsWrap').innerHTML = ing.length ? `<strong>🥑 Bahan yang digunakan</strong><p style="margin:6px 0 0;">${ing.map(x => `<span class="match-tag match-ok">${esc(x)}</span>`).join(' ')}</p>` : '<strong>Bahan belum dicatat</strong><p class="small muted">Kamu bisa menambahkannya lewat Edit Inspirasi.</p>';
+    $('bdFavBtn').classList.toggle('fav-active', Boolean(b.favorite));
+    $('bdSourceWrap').innerHTML = b.sourceUrl
+      ? `<a href="${esc(b.sourceUrl)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="margin-top:12px;">Buka Tautan Sumber ↗</a>`
+      : '';
+    openModal('biteDetailModal');
+  }
+
+  // ---------------- Event Listeners ----------------
+  $('heroAddRecipeBtn').addEventListener('click', () => openRecipeForm());
+  $('addRecipeBtn').addEventListener('click', () => openRecipeForm());
+  $('manageCatsBtn').addEventListener('click', () => { renderCategoriesManager(); openModal('categoriesModal'); });
+  $('profileManageCatsBtn').addEventListener('click', () => { renderCategoriesManager(); openModal('categoriesModal'); });
+  $('addBiteBtn').addEventListener('click', () => openBiteForm());
+
+  $('recipeSearchInput').addEventListener('input', renderRecipes);
+  $('recipeSortSelect').addEventListener('change', renderRecipes);
+  $('recipeFavOnlyCheck').addEventListener('change', renderRecipes);
+  $('biteSearchInput').addEventListener('input', renderBites);
+  $('biteFavOnlyCheck').addEventListener('change', renderBites);
+
+  $('rfAddIngBtn').addEventListener('click', () => addIngredientRow());
+  $('rfAddStepBtn').addEventListener('click', () => addStepRow());
+
+  ['rfPhotoFile', 'rfPhotoCamera'].forEach((id) => {
+    $(id).addEventListener('change', async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      ui.rfTempPhoto = await compressImageFile(f);
+      $('rfPhotoPreview').src = ui.rfTempPhoto;
+      $('rfPhotoPreview').classList.remove('hidden');
+    });
+  });
+
+  ['bfPhotoFile', 'bfPhotoCamera'].forEach((id) => {
+    $(id).addEventListener('change', async (e) => {
+      const f = e.target.files?.[0];
+      if (!f) return;
+      ui.bfTempPhoto = await compressImageFile(f);
+      $('bfPhotoPreview').src = ui.bfTempPhoto;
+      $('bfPhotoPreview').classList.remove('hidden');
+    });
+  });
+
+  $('recipeForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = $('rfId').value;
+    const ingredients = [...$('rfIngredientsContainer').querySelectorAll('.dyn-row')]
+      .map((row) => ({ amount: row.querySelector('.amt').value.trim(), name: row.querySelector('.iname').value.trim() }))
+      .filter((i) => i.name);
+    const steps = [...$('rfStepsContainer').querySelectorAll('.stext')]
+      .map((inp) => inp.value.trim()).filter(Boolean);
+
+    const payload = {
+      id: id || uid(),
+      title: $('rfTitle').value.trim(),
+      categoryId: $('rfCategory').value,
+      duration: $('rfDuration').value.trim(),
+      servings: Math.max(1, parseInt($('rfServings').value, 10) || 1),
+      photo: ui.rfTempPhoto || '',
+      ingredients,
+      steps,
+      notes: $('rfNotes').value.trim(),
+      videoPlatform: $('rfVideoPlatform').value,
+      videoUrl: $('rfVideoUrl').value.trim(),
+      favorite: id ? Boolean(data.recipes.find((r) => r.id === id)?.favorite) : false,
+      createdAt: id ? (data.recipes.find((r) => r.id === id)?.createdAt || Date.now()) : Date.now()
+    };
+
+    if (id) {
+      const idx = data.recipes.findIndex((r) => r.id === id);
+      if (idx >= 0) data.recipes[idx] = payload;
+      showToast('Resep berhasil diperbarui ♡');
+    } else {
+      data.recipes.unshift(payload);
+      addNotification(`Resep baru ditambahkan: ${payload.title}`);
+      showToast('Resep baru tersimpan ♡');
+    }
+    saveData();
+    closeModal('recipeFormModal');
+    renderAll();
+  });
+
+  $('detailFavBtn').addEventListener('click', () => {
+    const r = data.recipes.find((x) => x.id === ui.activeRecipeId);
+    if (!r) return;
+    r.favorite = !r.favorite;
+    $('detailFavBtn').classList.toggle('fav-active', r.favorite);
+    saveData();
+    renderAll();
+  });
+
+  $('detailEditBtn').addEventListener('click', () => {
+    const r = data.recipes.find((x) => x.id === ui.activeRecipeId);
+    if (!r) return;
+    closeModal('recipeDetailModal');
+    openRecipeForm(r);
+  });
+
+  $('detailDeleteBtn').addEventListener('click', () => {
+    const idx = data.recipes.findIndex((x) => x.id === ui.activeRecipeId);
+    if (idx < 0) return;
+    const title = data.recipes[idx].title;
+    data.recipes.splice(idx, 1);
+    saveData();
+    closeModal('recipeDetailModal');
+    renderAll();
+    showToast(`Resep "${title}" dihapus`);
+  });
+
+  $('portionMinusBtn').addEventListener('click', () => {
+    const r = data.recipes.find((x) => x.id === ui.activeRecipeId);
+    if (!r || ui.currentServings <= 1) return;
+    ui.currentServings -= 1;
+    renderDetailIngredients(r);
+  });
+
+  $('portionPlusBtn').addEventListener('click', () => {
+    const r = data.recipes.find((x) => x.id === ui.activeRecipeId);
+    if (!r || ui.currentServings >= 50) return;
+    ui.currentServings += 1;
+    renderDetailIngredients(r);
+  });
+
+  $('copyIngredientsBtn').addEventListener('click', async () => {
+    const r = data.recipes.find((x) => x.id === ui.activeRecipeId);
+    if (!r) return;
+    const factor = ui.currentServings / ui.baseServings;
+    const text = `Bahan ${r.title} (${ui.currentServings} porsi):\n` +
+      r.ingredients.map((i) => `- ${scaleAmount(i.amount, factor)} ${i.name}`.trim()).join('\n');
+    try { await navigator.clipboard.writeText(text); showToast('Daftar bahan disalin ♡'); }
+    catch (_) { showToast('Gagal menyalin otomatis.'); }
+  });
+
+  $('timerStartPauseBtn').addEventListener('click', toggleTimer);
+  $('floatingTimerToggle').addEventListener('click', toggleTimer);
+  $('timerResetBtn').addEventListener('click', () => { stopTimer(); ui.timerSecondsLeft = ui.timerInitialSeconds; syncTimerUI(); });
+  $('floatingTimerClose').addEventListener('click', () => { stopTimer(); ui.timerSecondsLeft = ui.timerInitialSeconds; syncTimerUI(); });
+  document.querySelectorAll('[data-timer-add]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      ui.timerSecondsLeft += parseInt(btn.getAttribute('data-timer-add'), 10) * 60;
+      ui.timerInitialSeconds = Math.max(ui.timerInitialSeconds, ui.timerSecondsLeft);
+      syncTimerUI();
+    });
+  });
+  $('timerMatchRecipeBtn').addEventListener('click', () => {
+    const r = data.recipes.find((x) => x.id === ui.activeRecipeId);
+    const m = r ? parseDurationMinutes(r.duration) : 10;
+    setTimerMinutes(m < 99999 ? m : 10);
+    showToast('Timer diatur sesuai durasi resep');
+  });
+
+  $('addCategoryForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const name = $('newCatInput').value.trim();
+    if (!name) return;
+    data.categories.push({ id: uid(), name });
+    $('newCatInput').value = '';
+    saveData();
+    renderCategoriesManager();
+    renderAll();
+    showToast('Kategori ditambahkan ♡');
+  });
+
+  $('biteForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const id = $('bfId').value;
+    const payload = {
+      id: id || uid(),
+      title: $('bfTitle').value.trim(),
+      photo: ui.bfTempPhoto || DEFAULT_SVG_PLACEHOLDER,
+      ingredients: ($('bfIngredients')?.value || '').split(/[,\n]/).map((s) => s.trim()).filter(Boolean),
+      sourceUrl: $('bfSourceUrl').value.trim(),
+      notes: $('bfNotes').value.trim(),
+      favorite: id ? Boolean(data.healthyBites.find((x) => x.id === id)?.favorite) : false,
+      createdAt: id ? (data.healthyBites.find((x) => x.id === id)?.createdAt || Date.now()) : Date.now()
+    };
+    if (id) {
+      const idx = data.healthyBites.findIndex((x) => x.id === id);
+      if (idx >= 0) data.healthyBites[idx] = payload;
+    } else {
+      data.healthyBites.unshift(payload);
+    }
+    saveData();
+    closeModal('biteFormModal');
+    renderAll();
+    showToast('Inspirasi Healthy Bites tersimpan ♡');
+  });
+
+  $('bdFavBtn').addEventListener('click', () => {
+    const b = data.healthyBites.find((x) => x.id === ui.activeBiteId);
+    if (!b) return;
+    b.favorite = !b.favorite;
+    $('bdFavBtn').classList.toggle('fav-active', b.favorite);
+    saveData(); renderBites();
+  });
+  $('bdEditBtn').addEventListener('click', () => {
+    const b = data.healthyBites.find((x) => x.id === ui.activeBiteId);
+    if (!b) return;
+    closeModal('biteDetailModal');
+    openBiteForm(b);
+  });
+  $('bdDeleteBtn').addEventListener('click', () => {
+    data.healthyBites = data.healthyBites.filter((x) => x.id !== ui.activeBiteId);
+    saveData();
+    closeModal('biteDetailModal');
+    renderAll();
+    showToast('Inspirasi dihapus');
+  });
+
+  $('prevWeekBtn').addEventListener('click', () => { ui.weekOffset -= 1; renderPlanner(); });
+  $('nextWeekBtn').addEventListener('click', () => { ui.weekOffset += 1; renderPlanner(); });
+  $('plannerPickSearch').addEventListener('input', renderPlannerPickList);
+  $('plannerManualAddBtn').addEventListener('click', () => {
+    const text = $('plannerManualInput').value.trim();
+    if (!text || !ui.plannerSlotKey) return;
+    const items = normalizeMealItems(data.mealPlans[ui.plannerSlotKey]);
+    items.push({ type: 'manual', text });
+    data.mealPlans[ui.plannerSlotKey] = items;
+    $('plannerManualInput').value = '';
+    saveData(); renderPlanner(); renderPlannerPickList();
+    showToast('Menu ditambahkan ke jadwal ♡');
+  });
+  $('plannerManualInput').addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') { e.preventDefault(); $('plannerManualAddBtn').click(); }
+  });
+  $('plannerRemoveBtn').addEventListener('click', () => {
+    if (ui.plannerSlotKey) delete data.mealPlans[ui.plannerSlotKey];
+    saveData();
+    closeModal('plannerPickModal');
+    renderAll();
+    showToast('Menu dihapus dari jadwal');
+  });
+
+  $('helperAddForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    renderHelper();
+  });
+  $('helperClearAllBtn').addEventListener('click', () => {
+    ui.helperIngredients = [];
+    $('helperIngredientInput').value = '';
+    renderHelper();
+  });
+
+  document.querySelectorAll('[data-quick-ing]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ing = btn.getAttribute('data-quick-ing');
+      if (!ui.helperIngredients.some((x) => x.toLowerCase() === ing.toLowerCase())) {
+        ui.helperIngredients.push(ing);
+        renderHelper();
+      }
+    });
+  });
+
+  $('clearNotifsBtn').addEventListener('click', () => {
+    data.notifications = [];
+    saveData();
+    renderNotifications();
+  });
+
+  $('editProfileBtn').addEventListener('click', () => {
+    $('peName').value = data.profile.name || 'Sasa';
+    if ($('peKitchenName')) $('peKitchenName').value = data.profile.kitchenName || '';
+    $('peEmail').value = data.profile.email || '';
+    openModal('profileEditModal');
+  });
+
+  $('profileEditForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    data.profile.name = $('peName').value.trim() || 'Sasa';
+    if ($('peKitchenName')) data.profile.kitchenName = $('peKitchenName').value.trim();
+    data.profile.hasSetName = true;
+    data.profile.email = $('peEmail').value.trim();
+    saveData();
+    closeModal('profileEditModal');
+    renderAll();
+    showToast('Profil & nama dapur diperbarui ♡');
+  });
+
+  $('profilePhotoInput').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    data.profile.avatar = await compressImageFile(f, 360, 0.8);
+    saveData();
+    renderProfile();
+    showToast('Foto profil diperbarui ♡');
+  });
+
+  $('exportBackupBtn').addEventListener('click', () => {
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `my-recipe-book-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    showToast('Backup JSON berhasil diunduh');
+  });
+
+  $('importBackupInput').addEventListener('change', (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    const reader = new FileReader();
+    reader.onload = () => {
+      try {
+        const parsed = JSON.parse(reader.result);
+        if (parsed && Array.isArray(parsed.recipes) && Array.isArray(parsed.categories)) {
+          data = parsed;
+          saveData();
+          renderAll();
+          showToast('Backup berhasil dipulihkan ♡');
+        } else {
+          showToast('Format file backup tidak valid.');
+        }
+      } catch (_) { showToast('Gagal membaca file backup.'); }
+    };
+    reader.readAsText(f);
+  });
+
+
+  $('resetDemoBtn').addEventListener('click', () => {
+    data = createDefaultData();
+    saveData();
+    renderAll();
+    showToast('Contoh data awal dikembalikan');
+  });
+
+  // Register Service Worker on http/https
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  // ---------------- Custom 4 Feature Cards (Background & Icon) ----------------
+  const DEFAULT_FEAT_ICONS = {
+    recipes: `<svg viewBox="0 0 24 24" class="ico-lg"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5z"/><path d="M9 8h6M9 12h6"/></svg>`,
+    bites: `<svg viewBox="0 0 24 24" class="ico-lg"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-6 6-2-2-5 5"/></svg>`,
+    planner: `<svg viewBox="0 0 24 24" class="ico-lg"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18M8 14h3M8 18h6"/></svg>`,
+    helper: `<svg viewBox="0 0 24 24" class="ico-lg"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>`
+  };
+  const FEAT_LABELS = {
+    recipes: "My Recipe Book ♡",
+    bites: "Sasa's Healthy Bites ♡",
+    planner: "Sasa's Meal Planner ♡",
+    helper: "Sasa's Kitchen Helper ♡"
+  };
+
+  data.featureCards = data.featureCards || {};
+  let fcTempBg = '';
+  let fcTempIconImg = '';
+
+  function renderFeatureCardCustomizations() {
+    Object.keys(DEFAULT_FEAT_ICONS).forEach((key) => {
+      const card = document.querySelector(`[data-feat-id="${key}"]`);
+      const iconBox = $(`featIcon-${key}`);
+      if (!card || !iconBox) return;
+      const cfg = data.featureCards[key] || {};
+
+      if (cfg.bg) {
+        card.style.backgroundImage = `url("${cfg.bg}")`;
+        card.classList.add('has-bg');
+      } else {
+        card.style.backgroundImage = '';
+        card.classList.remove('has-bg');
+      }
+
+      if (cfg.iconImg) {
+        iconBox.innerHTML = `<img src="${esc(cfg.iconImg)}" alt="Ikon" />`;
+      } else if (cfg.iconEmoji) {
+        iconBox.innerHTML = `<span class="feat-emoji">${esc(cfg.iconEmoji)}</span>`;
+      } else {
+        iconBox.innerHTML = DEFAULT_FEAT_ICONS[key];
+      }
+    });
+  }
+
+  document.querySelectorAll('[data-edit-feat]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const key = btn.getAttribute('data-edit-feat');
+      const cfg = data.featureCards[key] || {};
+      $('fcId').value = key;
+      const dynamicFeatLabels = {
+        recipes: 'My Recipe Book ♡',
+        bites: `${getDisplayName()}'s Healthy Bites ♡`,
+        planner: `${getDisplayName()}'s Meal Planner ♡`,
+        helper: `${getDisplayName()}'s Kitchen Helper ♡`
+      };
+      $('featCustomTitle').textContent = `Ubah: ${dynamicFeatLabels[key] || FEAT_LABELS[key] || key}`;
+      $('fcIconEmoji').value = cfg.iconEmoji || '';
+      fcTempBg = cfg.bg || '';
+      fcTempIconImg = cfg.iconImg || '';
+      $('fcBgPreview').src = fcTempBg;
+      $('fcBgPreview').classList.toggle('hidden', !fcTempBg);
+      $('fcIconPreview').src = fcTempIconImg;
+      $('fcIconPreview').classList.toggle('hidden', !fcTempIconImg);
+      openModal('featCustomModal');
+    });
+  });
+
+  $('fcBgFile').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    fcTempBg = await compressImageFile(f, 800, 0.78);
+    $('fcBgPreview').src = fcTempBg;
+    $('fcBgPreview').classList.remove('hidden');
+  });
+
+  $('fcIconFile').addEventListener('change', async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    fcTempIconImg = await compressImageFile(f, 200, 0.85);
+    $('fcIconPreview').src = fcTempIconImg;
+    $('fcIconPreview').classList.remove('hidden');
+  });
+
+  $('fcBgClearBtn').addEventListener('click', () => {
+    fcTempBg = '';
+    $('fcBgPreview').src = '';
+    $('fcBgPreview').classList.add('hidden');
+    $('fcBgFile').value = '';
+  });
+
+  $('fcIconClearBtn').addEventListener('click', () => {
+    fcTempIconImg = '';
+    $('fcIconPreview').src = '';
+    $('fcIconPreview').classList.add('hidden');
+    $('fcIconFile').value = '';
+  });
+
+  $('fcResetAllBtn').addEventListener('click', () => {
+    const key = $('fcId').value;
+    delete data.featureCards[key];
+    saveData();
+    renderFeatureCardCustomizations();
+    closeModal('featCustomModal');
+    showToast('Tampilan kotak dikembalikan ke awal ♡');
+  });
+
+  $('featCustomForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const key = $('fcId').value;
+    data.featureCards[key] = {
+      bg: fcTempBg,
+      iconImg: fcTempIconImg,
+      iconEmoji: $('fcIconEmoji').value.trim()
+    };
+    saveData();
+    renderFeatureCardCustomizations();
+    closeModal('featCustomModal');
+    showToast('Tampilan kotak berhasil disimpan ♡');
+  });
+
+  renderFeatureCardCustomizations();
+
+  
+// ---------------- Splash / Welcome Screen ----------------
+const splashEl = $('splashScreen');
+const splashEnterBtn = $('splashEnterBtn');
+const splashNameInput = $('splashNameInput');
+
+// Isi nama dari data lokal
+if (splashNameInput) {
+  splashNameInput.value = data.profile.hasSetName
+    ? (data.profile.name || '')
+    : '';
+}
+
+// Tampilkan halaman pilihan mode setiap aplikasi dibuka
+if (splashEl) {
+  splashEl.style.display = '';
+  splashEl.style.opacity = '1';
+  splashEl.style.pointerEvents = 'auto';
+  splashEl.classList.remove('hide');
+}
+
+// Fungsi menutup halaman pilihan mode
+function hideSplash() {
+  if (!splashEl) return;
+
+  splashEl.classList.add('hide');
+  splashEl.style.opacity = '0';
+  splashEl.style.pointerEvents = 'none';
+
+  setTimeout(() => {
+    if (splashEl) splashEl.style.display = 'none';
+  }, 300);
+}
+
+// Tombol Mode Lokal
+if (splashEnterBtn) {
+  splashEnterBtn.addEventListener('click', () => {
+    activeStorageMode = LOCAL_MODE;
+    cloudStorageReady = false;
+
+    const statusEl = $('cloudStatusText');
+    if (statusEl) statusEl.textContent = 'Mode Lokal (Offline-Ready)';
+    if ($('googleLoginBtn')) $('googleLoginBtn').classList.remove('hidden');
+    if ($('googleLogoutBtn')) $('googleLogoutBtn').classList.add('hidden');
+
+    // Muat data khusus penyimpanan lokal
+    data = loadData();
+    data.healthyBites = (data.healthyBites || []).map((b) => ({ ...b, ingredients: b.ingredients || [] }));
+    data.mealPlans = data.mealPlans || {};
+    data.featureCards = data.featureCards || {};
+
+    // Simpan nama jika diisi
+    if (splashNameInput) {
+      const entered = splashNameInput.value.trim();
+
+      if (entered) {
+        data.profile.name = entered;
+        data.profile.hasSetName = true;
+      }
+    }
+
+    saveData();
+    applyBranding();
+    renderAll();
+    hideSplash();
+  });
+}
+
+// Tekan Enter untuk memilih Mode Lokal
+if (splashNameInput) {
+  splashNameInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      if (splashEnterBtn) splashEnterBtn.click();
+    }
+  });
+}
+
+
+  // ---------------- Supabase Google Auth & Cloud Sync Hook ----------------
+
+  
+let isHydratingCloud = false;
+
+async function activateGoogleModeWithUser(user, { showWelcomeToast = false } = {}) {
+  if (!user || isHydratingCloud) return;
+  isHydratingCloud = true;
+  const localDataBackup = JSON.parse(JSON.stringify(data));
+
+  try {
+    let cloud = null;
+    if (typeof window.loadAllFromSupabase === 'function') {
+      cloud = await window.loadAllFromSupabase();
+    }
+
+    if (cloud && typeof cloud === 'object') {
+      data = {
+        ...createEmptyData(),
+        ...cloud,
+        profile: { ...createEmptyData().profile, ...(cloud.profile || {}) },
+        categories: Array.isArray(cloud.categories) && cloud.categories.length ? cloud.categories : createEmptyData().categories,
+        recipes: Array.isArray(cloud.recipes) ? cloud.recipes : [],
+        healthyBites: Array.isArray(cloud.healthyBites) ? cloud.healthyBites : [],
+        mealPlans: cloud.mealPlans && typeof cloud.mealPlans === 'object' ? cloud.mealPlans : {},
+        featureCards: cloud.featureCards && typeof cloud.featureCards === 'object' ? cloud.featureCards : {},
+        notifications: Array.isArray(cloud.notifications) ? cloud.notifications : []
+      };
+    } else {
+      data = createEmptyData();
+      if (user.user_metadata?.full_name) {
+        data.profile.name = user.user_metadata.full_name;
+        data.profile.hasSetName = true;
+      }
+      if (typeof window.saveAllToSupabase === 'function') {
+        await window.saveAllToSupabase(data);
+      }
+    }
+
+    data.healthyBites = (data.healthyBites || []).map((b) => ({ ...b, ingredients: b.ingredients || [] }));
+    data.profile.email = user.email || data.profile.email || '';
+    if (user.user_metadata?.avatar_url) {
+      data.profile.avatar = user.user_metadata.avatar_url;
+    }
+
+    activeStorageMode = GOOGLE_MODE;
+    cloudStorageReady = true;
+
+    const statusEl = $('cloudStatusText');
+    if (statusEl) statusEl.textContent = `Tersinkron (${user.email || 'Google'})`;
+    if ($('googleLoginBtn')) $('googleLoginBtn').classList.add('hidden');
+    if ($('googleLogoutBtn')) $('googleLogoutBtn').classList.remove('hidden');
+
+    applyBranding();
+    renderFeatureCardCustomizations();
+    renderAll();
+    hideSplash();
+
+    if (showWelcomeToast) showToast('Mode Google berhasil dibuka ♡');
+  } catch (err) {
+    data = localDataBackup;
+    activeStorageMode = LOCAL_MODE;
+    cloudStorageReady = false;
+    console.error('Gagal memuat data Mode Google:', err);
+    showToast('Gagal sinkronisasi Google. Cek tabel & RLS Supabase.');
+  } finally {
+    isHydratingCloud = false;
+  }
+}
+
+async function startGoogleSignIn() {
+  const sbClient = window.sb || window.supabaseClient;
+  if (!sbClient || !sbClient.auth) {
+    showToast('Periksa URL & Publishable Key di supabase-config.js terlebih dahulu.');
+    return;
+  }
+
+  try {
+    if (typeof window.signInWithGoogle === 'function') {
+      await window.signInWithGoogle();
+    } else {
+      const { error } = await sbClient.auth.signInWithOAuth({
+        provider: 'google',
+        options: { redirectTo: window.location.origin + window.location.pathname }
+      });
+      if (error) throw error;
+    }
+  } catch (err) {
+    console.error('Login Google gagal:', err);
+    showToast('Login Google gagal dimulai. Cek Redirect URL di Supabase.');
+  }
+}
+
+async function initSupabaseSync() {
+  activeStorageMode = LOCAL_MODE;
+  cloudStorageReady = false;
+
+  const sbClient = window.sb || window.supabaseClient;
+  if (!sbClient || !sbClient.auth) return;
+
+  const isOAuthCallback =
+    window.location.hash.includes('access_token=') ||
+    window.location.hash.includes('refresh_token=') ||
+    window.location.search.includes('code=');
+
+  // Dengarkan perubahan sesi OAuth (hanya aktifkan Mode Google jika dari callback atau mode memang sudah Google)
+  if (sbClient.auth.onAuthStateChange) {
+    sbClient.auth.onAuthStateChange(async (event, session) => {
+      if (event === 'SIGNED_IN' && session?.user) {
+        if (isOAuthCallback || activeStorageMode === GOOGLE_MODE) {
+          await activateGoogleModeWithUser(session.user, { showWelcomeToast: true });
+          if (window.location.hash) {
+            history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+        }
+      } else if (event === 'SIGNED_OUT') {
+        activeStorageMode = LOCAL_MODE;
+        cloudStorageReady = false;
+        data = loadData();
+        data.healthyBites = (data.healthyBites || []).map((b) => ({ ...b, ingredients: b.ingredients || [] }));
+        const statusEl = $('cloudStatusText');
+        if (statusEl) statusEl.textContent = 'Mode Lokal (Offline-Ready)';
+        if ($('googleLoginBtn')) $('googleLoginBtn').classList.remove('hidden');
+        if ($('googleLogoutBtn')) $('googleLogoutBtn').classList.add('hidden');
+        renderFeatureCardCustomizations();
+        renderAll();
+      }
+    });
+  }
+
+  // Hanya otomatis masuk Mode Google jika baru saja kembali dari redirect OAuth
+  if (isOAuthCallback) {
+    try {
+      let user = null;
+      if (typeof window.getCurrentUser === 'function') {
+        user = await window.getCurrentUser();
+      } else {
+        const { data: sessionData } = await sbClient.auth.getSession();
+        user = sessionData?.session?.user || null;
+      }
+      if (user) {
+        await activateGoogleModeWithUser(user, { showWelcomeToast: true });
+        if (window.location.hash) {
+          history.replaceState(null, '', window.location.pathname + window.location.search);
+        }
+      }
+    } catch (err) {
+      console.warn('Cek sesi OAuth callback gagal:', err);
+    }
+  }
+}
+
+const splashGoogleBtn = $('splashGoogleBtn');
+if (splashGoogleBtn) {
+  splashGoogleBtn.addEventListener('click', async () => {
+    const sbClient = window.sb || window.supabaseClient;
+    if (!sbClient || !sbClient.auth) {
+      showToast('Periksa konfigurasi Supabase di supabase-config.js terlebih dahulu.');
+      return;
+    }
+
+    // Selalu mulai alur login/pilih akun Google setiap kali Mode Google dipilih
+    await startGoogleSignIn();
+  });
+}
+
+const googleLoginBtn = $('googleLoginBtn');
+if (googleLoginBtn) {
+  googleLoginBtn.addEventListener('click', startGoogleSignIn);
+}
+
+const googleLogoutBtn = $('googleLogoutBtn');
+if (googleLogoutBtn) {
+  googleLogoutBtn.addEventListener('click', async () => {
+    const sbClient = window.sb || window.supabaseClient;
+    try {
+      if (typeof window.signOutAccount === 'function') {
+        await window.signOutAccount();
+      } else if (sbClient?.auth) {
+        await sbClient.auth.signOut();
+      }
+      activeStorageMode = LOCAL_MODE;
+      cloudStorageReady = false;
+      data = loadData();
+      data.healthyBites = (data.healthyBites || []).map((b) => ({ ...b, ingredients: b.ingredients || [] }));
+      const statusEl = $('cloudStatusText');
+      if (statusEl) statusEl.textContent = 'Mode Lokal (Offline-Ready)';
+      if ($('googleLoginBtn')) $('googleLoginBtn').classList.remove('hidden');
+      if ($('googleLogoutBtn')) $('googleLogoutBtn').classList.add('hidden');
+      renderFeatureCardCustomizations();
+      renderAll();
+      showToast('Berhasil logout dari Mode Google.');
+    } catch (err) {
+      console.error('Gagal logout:', err);
+      showToast('Gagal logout. Coba lagi.');
+    }
+  });
+}
+
+  // Boot!
+  renderAll();
+  syncTimerUI();
+  initSupabaseSync();
+
+})();
+
+</script>
+</body>
+</html>
